@@ -1,0 +1,55 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nEffort to host and run for the demo\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nMatch to the check-in's stated tracing\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nHow well traces show in a recorded demo\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nReliability of the demo setup\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nJSONL traces and `dogg trace summarize` only: Nothing to host; no trace UI to show\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nSelf-hosted Langfuse through Docker Compose, as well as JSONL: Matches check-in 6; a Docker stack to run for the demo\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nTracing in the demo\n\nCheck-in 6 says runs are traced in self-hosted Langfuse.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "JSONL traces and `dogg trace summarize` only: Nothing to host; no trace UI to show",
+          "ramifications": "No services to run, so the demo has fewer moving parts. However, it contradicts check-in 6's claim of self-hosted Langfuse, and the recording can only show terminal output instead of a trace UI. Either the check-in has to be corrected or the demo won't match it.",
+          "scores": [
+            5,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Self-hosted Langfuse through Docker Compose, as well as JSONL: Matches check-in 6; a Docker stack to run for the demo",
+          "ramifications": "The demo matches what check-in 6 says and can show nested runs in a visual trace UI. The cost is setting up and running a Langfuse stack (app plus Postgres, and possibly more services) through Docker Compose, which brings startup and version risk. JSONL stays available as a fallback.",
+          "scores": [
+            2,
+            5,
+            5,
+            3
+          ]
+        }
+      ],
+      "reason": "Option 2 is the only one that matches check-in 6 (5 vs 1), and it shows much better on a recording because there is a trace UI (5 vs 2). Those gains outweigh its higher hosting effort and lower reliability. Because the demo is recorded, a failed take can be redone, and keeping JSONL as a fallback reduces the reliability risk further. I had no search tools, so I couldn't check the spec or earlier decisions; I assumed no decided item conflicts with either option.",
+      "recommendation": 2
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

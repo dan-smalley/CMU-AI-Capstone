@@ -1,0 +1,31 @@
+{
+  "branch": "docs/planning-2026-10",
+  "built_at_step": 8,
+  "stages": ["0", "1", "2", "3"],
+  "retired": ["trailpost-proposal.md"],
+  "prose_only": [
+    {"path": "architecture/feasibility.md", "contains": "We need to decide whether notices expire"},
+    {"path": "architecture/feasibility.md", "contains": "Open question: should a club"}
+  ],
+  "decisions": [
+    {"id": "N1", "doc": "docs/naming.md", "form": "heading", "options": ["a", "b"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:design", "depends_on": []},
+    {"id": "A1", "doc": "trailpost-design-reference.md", "form": "heading", "options": ["a", "b"], "recommendation": "b", "status": "open", "answer": null, "gate": "before:spec", "depends_on": []},
+    {"id": "A2", "doc": "trailpost-design-reference.md", "form": "heading", "options": ["a", "b"], "recommendation": null, "status": "decided", "answer": "a", "gate": "before:design", "depends_on": []},
+    {"id": "P1", "doc": "trailpost-implementation-plan.md", "form": "heading", "options": ["a", "b"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:spec", "depends_on": []},
+    {"id": "P2", "doc": "trailpost-implementation-plan.md", "form": "heading", "options": ["a", "b"], "recommendation": null, "status": "decided", "answer": "a", "gate": "before:roadmap", "depends_on": []},
+    {"id": "S1", "doc": "spec/README.md", "form": "table", "options": ["a", "b"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:roadmap", "depends_on": []},
+    {"id": "S2", "doc": "spec/README.md", "form": "table", "options": ["a", "b"], "recommendation": "b", "status": "decided", "answer": "b", "gate": "before:stage:1", "depends_on": []},
+    {"id": "S3", "doc": "spec/README.md", "form": "table", "options": ["a"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:stage:2", "depends_on": []},
+    {"id": "S4", "doc": "spec/README.md", "form": "table", "options": ["a"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:stage:3", "depends_on": []},
+    {"id": "S5", "doc": "spec/README.md", "form": "table", "options": ["a", "b"], "recommendation": "b", "status": "open", "answer": null, "gate": "before:merge:*", "depends_on": [], "conflict": true},
+    {"id": "S6", "doc": "spec/README.md", "form": "table", "options": ["a", "b"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:stage:2", "depends_on": []},
+    {"id": "S7", "doc": "spec/README.md", "form": "table", "options": ["a"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:stage:2", "depends_on": ["S6"]},
+    {"id": "S8", "doc": "spec/README.md", "form": "table", "options": ["a"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:stage:2", "depends_on": ["S7"]},
+    {"id": "S9", "doc": "spec/README.md", "form": "table", "options": ["a"], "recommendation": "a", "status": "open", "answer": null, "gate": null, "depends_on": [], "unmapped": true},
+    {"id": "S10", "doc": "spec/README.md", "form": "table", "options": ["a"], "recommendation": "a", "status": "open", "answer": null, "gate": null, "depends_on": []},
+    {"id": "S11", "doc": "spec/README.md", "form": "table", "options": ["a"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:merge:*", "depends_on": []},
+    {"id": "S12", "doc": "spec/README.md", "form": "table", "options": ["a"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:design", "depends_on": []},
+    {"id": "S13", "doc": "spec/README.md", "form": "table", "options": ["a"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:spec", "depends_on": []},
+    {"id": "S14", "doc": "spec/README.md", "form": "table", "options": ["a"], "recommendation": "a", "status": "open", "answer": null, "gate": "before:roadmap", "depends_on": []}
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nAccuracy of the thread-to-commit link\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nEffort demanded of the user per thread\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nCoverage of commits not made by the tool\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nOnly commit trailers (`Addresses-Review: <url>`): Exact, but only works for commits dogg.foo's own runs make or that the user remembers to tag\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nThe user picks the commit in the triage view: Always right; tedious with many threads\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nTrailer when present; otherwise the triage agent proposes candidates and the user confirms one: Exact where possible, cheap otherwise; the agent's guess never counts until confirmed\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nLinking fix commits to threads\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Only commit trailers (`Addresses-Review: <url>`)",
+          "ramifications": "Every link is exact and costs the user nothing for commits from dogg.foo's own runs. Any fix committed by hand or by another tool stays unlinked unless the user remembers to add the trailer, so many threads may never show their fix.",
+          "scores": [
+            5,
+            4,
+            2
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "The user picks the commit in the triage view",
+          "ramifications": "Every commit can be linked, wherever it came from, and the link is whatever the user chose. The user has to search and pick for every thread, which gets tedious with many threads and wastes work on commits the tool already knows about.",
+          "scores": [
+            5,
+            1,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Trailer when present; otherwise the triage agent proposes candidates and the user confirms one",
+          "ramifications": "Commits with a trailer link exactly with no user effort. For other commits the user only confirms one of the agent's candidates, and no link counts until they do. It costs building and maintaining the candidate-proposal step, and a user who confirms too quickly could accept a plausible but wrong candidate.",
+          "scores": [
+            4,
+            4,
+            5
+          ]
+        }
+      ],
+      "reason": "Option 3 is the only one that scores well on all three criteria: it keeps the trailer's exact links, matches Option 2's full coverage of commits the tool didn't make, and replaces a manual search with a quick confirmation. Its accuracy is one point below the others because a user may confirm a wrong candidate, but the agent's guess never counts on its own, so that risk stays small. No search or decision-list tools were available, so I couldn't check this draft against existing decisions; conflicts_with is left empty for that reason, not because I confirmed there are none.",
+      "recommendation": 3
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

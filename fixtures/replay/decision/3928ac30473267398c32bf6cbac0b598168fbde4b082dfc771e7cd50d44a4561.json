@@ -1,0 +1,52 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nEffect on reviewers who check threads later\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nFit with team conventions\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nRisk of hiding unresolved findings\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nOff by default, per-project setting: Suits teams that leave threads open for later readers; dogg.foo's own record decides \"addressed\" either way\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nOn by default: Tidier PR view; resolving hides the thread from reviewers who check it later\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nResolve threads on GitHub after replying\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Off by default, per-project setting",
+          "ramifications": "Threads stay open after a reply unless a project turns resolving on, so later readers still see them. Teams that like a tidy PR view have to opt in, and dogg.foo's own record decides whether a thread counts as \"addressed\" either way.",
+          "scores": [
+            5,
+            4,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "On by default",
+          "ramifications": "The PR view stays tidier because threads are resolved after each reply. Resolved threads collapse, so reviewers who check later can miss them, and teams that keep threads open for the reviewer to close would have to turn it off.",
+          "scores": [
+            2,
+            3,
+            2
+          ]
+        }
+      ],
+      "reason": "Leaving threads open by default keeps them visible to reviewers who check later and avoids hiding findings that aren't really resolved. The per-project setting still lets teams that want auto-resolve turn it on, and resolving gains little because dogg.foo's own record already tracks what's addressed. I couldn't look up existing decisions or project conventions, so no conflicts are listed, and the convention scores assume that many teams expect the reviewer, not the author, to resolve a thread.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

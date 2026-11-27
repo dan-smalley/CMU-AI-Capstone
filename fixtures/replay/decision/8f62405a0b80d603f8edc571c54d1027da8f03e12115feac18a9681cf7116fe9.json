@@ -1,0 +1,68 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nEffort to build and test before the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nSatisfies the reviewer-independence rule\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nReliability and rate-limit exposure\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nValue for graders and a recorded demo\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nThe Claude and Codex CLIs only, on the user's own logins; OpenRouter, ClinePass, OpenCode and Cline become future work: Graders don't run dogg.foo, so the one-key new-user path (\u00a715) buys nothing for the capstone. Claude and Codex are different families, so the independence rule (\u00a79.4) holds with no extra backend. No `openai_compat` tool-calling loop to build\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nOpenRouter only: Matches the course's free-token note. Needs the `openai_compat` loop and lives with free-tier rate limits\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nThe CLIs first, OpenRouter as a fallback if time allows: Keeps the door open at the cost of a half-built backend\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nModel backends and executors in the MVP\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "The Claude and Codex CLIs only, on the user's own logins; OpenRouter, ClinePass, OpenCode and Cline become future work",
+          "ramifications": "No `openai_compat` tool-calling loop to build. The two CLIs come from different model families, so the reviewer-independence rule (\u00a79.4) holds without a third backend. The cost is dropping the one-key path for new users (\u00a715). Graders don't run dogg.foo themselves, so the capstone loses little.",
+          "scores": [
+            5,
+            5,
+            4,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "OpenRouter only",
+          "ramifications": "Matches the course's note about free tokens. It needs the `openai_compat` tool-calling loop built and tested before the deadline. Runs depend on free-tier rate limits, which could stall a live or recorded demo. Independence holds only if the writer and reviewer are routed to different model families.",
+          "ripple": "",
+          "scores": [
+            2,
+            3,
+            2,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "The CLIs first, OpenRouter as a fallback if time allows",
+          "ramifications": "Keeps the option of OpenRouter open. The risk is a half-built `openai_compat` backend that takes test time away from the CLI path. It adds surface area that graders won't use.",
+          "scores": [
+            3,
+            5,
+            4,
+            3
+          ]
+        }
+      ],
+      "reason": "Option 1 scores highest on effort and ties for best on independence and reliability. It skips the `openai_compat` loop, and Claude plus Codex already gives two model families for \u00a79.4. OpenRouter-only depends on free-tier rate limits and needs the loop built. The fallback plan adds effort and a risk of unfinished code, but graders and the recorded demo gain nothing from it. No `list_decisions` or `search_docs` tools were available, so conflicts with earlier decisions were not checked, and the \u00a7 references are taken from the option text as given.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

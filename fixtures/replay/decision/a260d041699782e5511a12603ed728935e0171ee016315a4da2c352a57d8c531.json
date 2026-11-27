@@ -1,0 +1,55 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nHow well it shows parallel build in a demo\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nEffort and conflict risk to build and test\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nBuild speed on independent tasks\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nCorrectness of the merged result\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nParallel in a wave, merged at the join: Each run in a wave branches from the stage's private build tip as the wave starts. The join merges them onto the build tip in task order, on a detached worktree, and the next wave starts from the result; a merge conflict fails the later run, which stops the stage (\u00a74.5). The stage branch moves only when the user approves publishing the build tip. A merge step and its conflict path to build and test\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nOne run at a time, each from the last one's tip: `Send` still carries each `TaskSpec`, but waves run one task at a time, whatever the plan's dependencies say. No merges; no parallel build to show, and slower on a plan with independent tasks\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nHow runs in a wave reach the stage branch\n\nRaised in planning stage 3. \u00a74.5 fans each wave out with `Send`. With a local source the \"PR\" is the branch `stage-<n>` (\u00a76.2), so the runs' work must end up there.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Parallel in a wave, merged at the join",
+          "ramifications": "At the start of each wave, every run branches from the stage's private build tip. At the join, the runs merge onto the build tip in task order on a detached worktree, and the next wave starts from that result. If a merge conflicts, the later run fails and the stage stops (\u00a74.5). The stage branch moves only when the user approves publishing the build tip. The cost is a merge step and a conflict path that both have to be built and tested. Changes that merge cleanly but don't work together can still get through without a check after the merge.",
+          "scores": [
+            5,
+            2,
+            5,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "One run at a time, each from the last one's tip",
+          "ramifications": "`Send` still carries each `TaskSpec`, but each wave runs one task at a time, whatever the plan's dependencies say. Each run starts from the previous run's tip, so there are no merges and no conflict path. In exchange there's no parallel build to show, and a plan with independent tasks builds more slowly.",
+          "scores": [
+            1,
+            5,
+            2,
+            5
+          ]
+        }
+      ],
+      "reason": "\u00a74.5 already fans each wave out with `Send`, so parallel runs merged at the join are what the spec intends. This option is the only one that shows parallel build in a demo or speeds up independent tasks (5 vs 1, and 5 vs 2). Keeping the build tip private and stopping the stage on any conflict holds the correctness risk down, so it costs one point against the serial option. The serial option is cheaper to build (5 vs 2), but it gives up the property the spec is built to show. I had no lookup tools for this draft, so I couldn't search the spec or list earlier decisions to check for conflicts. Both options therefore list none, and I took \u00a74.5 and \u00a76.2 only as the question describes them.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

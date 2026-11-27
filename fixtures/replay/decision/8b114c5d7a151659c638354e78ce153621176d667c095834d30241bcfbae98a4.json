@@ -1,0 +1,63 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nSurvives re-cloning and moving between projects\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nAvoids polluting project repos\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nEase of finding, inspecting and resetting state\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nThe platform data dir via `platformdirs`, overridable by `$DOGG_HOME`: One place across projects; survives re-cloning dogg.foo; standard on Linux and macOS\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nA gitignored `.dogg/` inside each project repo: State sits with the repo, but adds an ignore entry to every repo, which the user avoids for generated files, and spreads checkpoints across repos\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nA `var/` dir inside the dogg.foo checkout: Easiest to find and delete. Lost on re-clone\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWhere local state lives\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "The platform data dir via `platformdirs`, overridable by `$DOGG_HOME`",
+          "ramifications": "All state sits in one per-user location that is shared across projects and survives re-cloning dogg.foo or any project repo. The cost is that the default path is hidden away (for example ~/Library/Application Support on macOS), so the tool needs a way to print or reset it, while `$DOGG_HOME` lets users choose a location they can see.",
+          "scores": [
+            5,
+            5,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "A gitignored `.dogg/` inside each project repo",
+          "ramifications": "State stays next to the repo it describes, but every project repo needs an ignore entry, which the user avoids for generated files. Checkpoints end up spread across repos, and re-cloning a project loses its state.",
+          "scores": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "A `var/` dir inside the dogg.foo checkout",
+          "ramifications": "State sits in one obvious place that is trivial to inspect or delete, and project repos stay untouched. Re-cloning or moving dogg.foo loses all state.",
+          "scores": [
+            1,
+            4,
+            5
+          ]
+        }
+      ],
+      "reason": "The platform data dir is the only option that scores top marks on both surviving re-clones and keeping project repos clean. Its weaker point, being harder to find, is mostly covered by the `$DOGG_HOME` override and could be fully covered by a command that prints or resets the path. `var/` is easiest to inspect but loses state on re-clone, and `.dogg/` scores worst on avoiding repo pollution. I had no tools to look up existing decisions, so no conflicts are listed; I assumed none of the decided items cover where state is stored.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

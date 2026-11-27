@@ -1,0 +1,55 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nCompleteness of the review loop inside the tool\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nAccuracy of thread-to-commit linking\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nEffort to build before the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nUser control over outward actions\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nWhen the user approves fixes at the review gate, dogg.foo offers one fix run for the PR's approved fixes, whose commits carry `Addresses-Review:` trailers (\u00a77.8), so each thread links to its commit without a guess: The whole review loop runs inside dogg.foo; starting the run is an outward action the user approves\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nThe user fixes by hand; triage proposes candidate commits and the user confirms one: No fix run to build; the review stage stalls on the user's own coding\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWho makes approved fixes\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "When the user approves fixes at the review gate, dogg.foo offers one fix run for the PR's approved fixes, whose commits carry `Addresses-Review:` trailers (\u00a77.8), so each thread links to its commit without a guess",
+          "ramifications": "The whole review loop runs inside dogg.foo, and every commit names the thread it addresses, so linking is exact. Building the fix run and trailer handling costs more before the deadline, and starting the run is an outward action that needs the user's approval.",
+          "scores": [
+            5,
+            5,
+            2,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "The user fixes by hand; triage proposes candidate commits and the user confirms one",
+          "ramifications": "There is no fix run to build, and the user writes and pushes every change. The review stage stalls until the user finishes their own coding, and linking relies on guessed candidates that the user has to confirm.",
+          "scores": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "reason": "Option 1 scores higher on keeping the review loop inside the tool (5 vs 2) and on linking threads to commits accurately (5 vs 3), because the trailers make the link exact. It loses some user control, but only a little, since the user still approves starting the run. Its main cost is the extra build effort before the deadline (2 vs 4). I had no search tools, so I couldn't check this against the spec or earlier decisions; I've assumed \u00a77.8 already defines the `Addresses-Review:` trailer and listed no conflicts.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

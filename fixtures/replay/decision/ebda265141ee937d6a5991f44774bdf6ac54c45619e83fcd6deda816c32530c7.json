@@ -1,0 +1,55 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nEffort to build and test\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nAvoids guessed plans from vague input\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nFidelity to claims made in the report\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nAdded output complexity\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nThe decision agent's draft may return one clarifying question instead of options when the question or its criteria are too vague to score. It shows in the inbox, and the user's answer re-runs the draft: A small output union; keeps the agent from inventing criteria\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nLeave it out, and drop the claim from the report: Nothing to build\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nClarifying questions\n\nCheck-in 6 says vague prompts get a clarifying question, not a guessed plan.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "The decision agent's draft may return one clarifying question instead of options when the question or its criteria are too vague to score. It shows in the inbox, and the user's answer re-runs the draft",
+          "ramifications": "The output becomes a small union of draft or clarify, the inbox needs to show the question, and an answer re-runs the draft with the clarification included. That means a new schema branch, inbox UI and a re-run path, each needing tests, but the agent no longer has to invent criteria or guess a plan from vague input, and the check-in 6 claim holds.",
+          "scores": [
+            3,
+            5,
+            5,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Leave it out, and drop the claim from the report",
+          "ramifications": "Nothing to build or test, and the output stays a single draft shape. Vague questions still get a drafted answer built on assumptions stated in the reason, so guessed plans stay possible, and the report has to be edited so it no longer says check-in 6 asks clarifying questions.",
+          "scores": [
+            5,
+            1,
+            4,
+            5
+          ]
+        }
+      ],
+      "reason": "Option 1 is the only one that does what check-in 6 claims: it stops guessed plans from vague input (5 vs 1) and keeps the report accurate without editing it (5 vs 4). Option 2 is cheaper (5 vs 3) and keeps the output simpler (5 vs 3), but a one-question branch is a small cost for that. Assumptions: for effort and complexity, a higher score means less of it. No project decisions were available to check for conflicts, so none are listed.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

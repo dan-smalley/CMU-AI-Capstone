@@ -1,0 +1,67 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nHow clearly it shows multi-agent fan-out in a demo\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nEffort to build and test before the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nFit with users' existing build workflows\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nVisibility of the build into the tool\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nOne executor run per plan task, fanned out with `Send`: Shows the multi-agent fan-out clearly and needs only an executor. Duplicates what superpowers' controller does for users who have it\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nOne executor run per roadmap stage, which runs its own loop (superpowers if installed): Fits users who already drive builds with superpowers, and avoids rebuilding a runner. dogg.foo sees less of the build\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nA per-project `build_mode` setting, default `tasks`: Both paths are the same `start_task` with a different `TaskSpec`. Replay and new projects use `tasks`; repos already set up for superpowers can use `stage`\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWhat step 9 launches\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "One executor run per plan task, fanned out with `Send`",
+          "ramifications": "Each plan task gets its own executor run, so the demo shows parallel agents clearly and dogg.foo sees every task. It only needs an executor, but it duplicates what superpowers' controller already does for users who have it.",
+          "scores": [
+            5,
+            4,
+            2,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "One executor run per roadmap stage, which runs its own loop (superpowers if installed)",
+          "ramifications": "Fits users who already drive builds with superpowers and avoids building a task runner. The demo shows only one agent per stage, and dogg.foo sees little of what happens inside each stage.",
+          "scores": [
+            2,
+            4,
+            5,
+            2
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "A per-project `build_mode` setting, default `tasks`",
+          "ramifications": "Both paths use the same `start_task` with a different `TaskSpec`. Replay and new projects get per-task fan-out, and repos already set up for superpowers can use `stage`. The cost is a config setting plus a second path to test before the deadline.",
+          "scores": [
+            4,
+            3,
+            4,
+            4
+          ]
+        }
+      ],
+      "reason": "Per-task fan-out scores highest on the demo and on visibility (5 and 5), and it is as cheap as per-stage to build, which matters most with a deadline coming. The `build_mode` setting serves superpowers users better, but it adds a second path to test (effort 3), so it is best added after the deadline as a non-breaking extension. No search or decision-list tools were available, so conflicts with decided items could not be checked and are left empty.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

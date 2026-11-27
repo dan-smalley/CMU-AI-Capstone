@@ -1,0 +1,64 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nKeeps record commits next to the doc they change\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nPredictability and configuration burden\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nReview overhead and manual steps for the user\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nThe branch the decision's doc lives on: Keeps each \"Record\" commit on the planning branch next to the doc it changes. If that branch is protected or the default branch, fall back to (b)\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nA planning branch configured per project: Predictable; needs one setting per project; may put the record on a different branch from the doc\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nA new branch per batch of answers, opened as a PR: Reviewable, but adds a PR per batch and a merge the user must do by hand\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWhich branch decision commits go to\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "The branch the decision's doc lives on",
+          "ramifications": "Each \"Record\" commit goes onto the planning branch that holds the doc it changes, so the record and the doc stay together. If that branch is protected or is the default branch, it falls back to the per-project planning branch, so that setting is still needed in those cases.",
+          "scores": [
+            5,
+            3,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "A planning branch configured per project",
+          "ramifications": "Commits always go to one known branch, which makes the behavior predictable. It needs one setting per project, and the record can end up on a different branch from the doc it changes.",
+          "ratings_note": "",
+          "scores": [
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "A new branch per batch of answers, opened as a PR",
+          "ramifications": "Each batch of answers can be reviewed before it lands. Each batch also adds a PR and a merge the user has to do by hand, and the record stays apart from the doc's branch until that merge.",
+          "scores": [
+            2,
+            4,
+            1
+          ]
+        }
+      ],
+      "reason": "Option 1 is the only one that fully meets the first criterion: the record stays next to its doc. It also adds no PR or manual merge, so it scores 4 on review overhead. It loses a little predictability because of the fallback to option 2, and option 3's review step costs too much in manual work. I couldn't check for earlier decisions because no lookup tools were available, so no conflicts are listed.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

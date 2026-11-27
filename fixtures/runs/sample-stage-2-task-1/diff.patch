@@ -1,0 +1,148 @@
+diff --git a/pyproject.toml b/pyproject.toml
+new file mode 100644
+index 0000000..f0e4c8a
+--- /dev/null
++++ b/pyproject.toml
+@@ -0,0 +1,3 @@
++[tool.pytest.ini_options]
++pythonpath = ["."]
++testpaths = ["tests"]
+diff --git a/tests/test_digest.py b/tests/test_digest.py
+new file mode 100644
+index 0000000..3837bbf
+--- /dev/null
++++ b/tests/test_digest.py
+@@ -0,0 +1,79 @@
++import pytest
++
++from trailpost.digest import build_digest
++
++
++def notice(kind, title, posted_at):
++    return {"kind": kind, "title": title, "posted_at": posted_at}
++
++
++def test_empty_list_says_no_new_notices():
++    assert build_digest("Peak Pals", []) == (
++        "Peak Pals - weekly digest\n"
++        "=========================\n"
++        "\n"
++        "No new notices this week.\n"
++    )
++
++
++def test_heading_names_the_club():
++    digest = build_digest("Fell Walkers", [notice("meet-up", "Sunday ridge walk", "2026-11-20")])
++    assert digest.splitlines()[0] == "Fell Walkers - weekly digest"
++
++
++def test_one_line_per_notice_grouped_by_kind_newest_first():
++    notices = [
++        notice("closure", "North path shut", "2026-11-16"),
++        notice("meet-up", "Sunday ridge walk", "2026-11-18"),
++        notice("closure", "Bridge repairs", "2026-11-19"),
++        notice("lost gear", "Blue flask at summit", "2026-11-17"),
++        notice("meet-up", "Night hike", "2026-11-15"),
++    ]
++    assert build_digest("Peak Pals", notices) == (
++        "Peak Pals - weekly digest\n"
++        "=========================\n"
++        "\n"
++        "closure:\n"
++        "- 2026-11-19 Bridge repairs\n"
++        "- 2026-11-16 North path shut\n"
++        "\n"
++        "meet-up:\n"
++        "- 2026-11-18 Sunday ridge walk\n"
++        "- 2026-11-15 Night hike\n"
++        "\n"
++        "lost gear:\n"
++        "- 2026-11-17 Blue flask at summit\n"
++    )
++
++
++def test_same_day_notices_keep_input_order():
++    notices = [
++        notice("meet-up", "First", "2026-11-18"),
++        notice("meet-up", "Second", "2026-11-18"),
++    ]
++    lines = build_digest("Peak Pals", notices).splitlines()
++    assert lines[-2:] == ["- 2026-11-18 First", "- 2026-11-18 Second"]
++
++
++def test_groups_with_same_newest_date_are_ordered_by_kind():
++    notices = [
++        notice("meet-up", "Ridge walk", "2026-11-18"),
++        notice("closure", "Bridge repairs", "2026-11-18"),
++    ]
++    lines = build_digest("Peak Pals", notices).splitlines()
++    assert lines.index("closure:") < lines.index("meet-up:")
++
++
++def test_does_not_mutate_input():
++    notices = [
++        notice("closure", "Old", "2026-11-10"),
++        notice("closure", "New", "2026-11-12"),
++    ]
++    snapshot = [dict(n) for n in notices]
++    build_digest("Peak Pals", notices)
++    assert notices == snapshot
++
++
++def test_rejects_non_iso_date():
++    with pytest.raises(ValueError):
++        build_digest("Peak Pals", [notice("closure", "Bad date", "18/11/2026")])
+diff --git a/trailpost/__init__.py b/trailpost/__init__.py
+new file mode 100644
+index 0000000..143b11f
+--- /dev/null
++++ b/trailpost/__init__.py
+@@ -0,0 +1 @@
++"""Trailpost: a noticeboard for hiking clubs."""
+diff --git a/trailpost/digest.py b/trailpost/digest.py
+new file mode 100644
+index 0000000..6c4dce3
+--- /dev/null
++++ b/trailpost/digest.py
+@@ -0,0 +1,41 @@
++"""Plain-text weekly digest of a club's notices."""
++
++from datetime import date
++
++EMPTY_MESSAGE = "No new notices this week."
++
++
++def build_digest(club: str, notices: list[dict]) -> str:
++    """Build a plain-text digest of ``notices`` for ``club``.
++
++    Each notice is a dict with ``kind``, ``title`` and ``posted_at`` (an ISO
++    date string). The digest starts with a heading naming the club. Notices
++    are grouped by kind; within a group they are listed newest first, and the
++    group holding the newest notice comes first. Notices posted on the same
++    day keep their input order; groups whose newest notices share a date are
++    ordered by kind name.
++    """
++    heading = f"{club} - weekly digest"
++    lines = [heading, "=" * len(heading), ""]
++
++    if not notices:
++        lines.append(EMPTY_MESSAGE)
++        return "\n".join(lines) + "\n"
++
++    dated = [(date.fromisoformat(n["posted_at"]), n) for n in notices]
++    dated.sort(key=lambda pair: pair[0], reverse=True)
++
++    groups: dict[str, list[tuple[date, dict]]] = {}
++    for posted, notice in dated:
++        groups.setdefault(notice["kind"], []).append((posted, notice))
++
++    ordered = sorted(groups.items(), key=lambda item: (-item[1][0][0].toordinal(), item[0]))
++
++    for index, (kind, items) in enumerate(ordered):
++        if index:
++            lines.append("")
++        lines.append(f"{kind}:")
++        for posted, notice in items:
++            lines.append(f"- {posted.isoformat()} {notice['title']}")
++
++    return "\n".join(lines) + "\n"

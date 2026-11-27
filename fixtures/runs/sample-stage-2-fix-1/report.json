@@ -1,0 +1,6 @@
+{
+  "fixed": [
+    "sample-af2bdbe1-s2-a1-task-3-1"
+  ],
+  "notes": "sample-af2bdbe1-s2-a1-task-3-1: The finding is correct. `urlopen` follows 301, 302 and 303 redirects and turns the POST into a GET with no body, so a relay that redirects could still make `send_digest` return True. `send_digest` now posts through a module-level `_OPENER` built with a `_NoRedirect` handler, whose `redirect_request` returns None. Because the redirect is not followed, urllib raises an HTTPError carrying the relay's own 3xx status, and the existing `except` turns that into False. The docstring and comment now say this.\n\nTests: the stub fixture now replaces `send._OPENER` instead of `urlopen`. I added `test_redirect_is_not_followed_and_is_failure` for 301, 302, 303, 307 and 308. It runs the real opener through `_build_opener` with a fake HTTPS handler that redirects, then checks that the result is False and that only the original relay URL was requested. With the no-redirect handler taken out, the 301, 302 and 303 cases fail. With it in, all 38 tests pass."
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "number": 1,
+    "title": "Set up CI",
+    "state": "closed",
+    "body": "Run the tests on every push.",
+    "url": "https://github.com/example/trailpost/issues/1",
+    "created_at": "2026-10-02T10:00:00Z"
+  },
+  {
+    "number": 2,
+    "title": "Choose the database",
+    "state": "closed",
+    "body": "Settled by S1: SQLite, one file per board.",
+    "url": "https://github.com/example/trailpost/issues/2",
+    "created_at": "2026-10-07T10:00:00Z"
+  },
+  {
+    "number": 3,
+    "title": "Let only officers post closure notices",
+    "state": "open",
+    "body": "S5 limits moderation to officers. Closure notices keep people off a trail, so only an officer should be able to post or remove one. Needs the member and officer roles from P2.",
+    "url": "https://github.com/example/trailpost/issues/3",
+    "created_at": "2026-10-08T10:00:00Z"
+  },
+  {
+    "number": 4,
+    "title": "Filter expired notices in the database query",
+    "state": "open",
+    "body": "Notices expire after 30 days (S2). Listing a board should not load expired notices only to drop them; filter on `posted_at` in SQL.",
+    "url": "https://github.com/example/trailpost/issues/4",
+    "created_at": "2026-10-09T10:00:00Z"
+  },
+  {
+    "number": 5,
+    "title": "Show closed trails on a map",
+    "state": "open",
+    "body": "Uses the hosted tile service from A2.",
+    "url": "https://github.com/example/trailpost/issues/5",
+    "created_at": "2026-10-09T11:00:00Z"
+  },
+  {
+    "number": 6,
+    "title": "Send a weekly email digest",
+    "state": "open",
+    "body": "Blocked on S6.",
+    "url": "https://github.com/example/trailpost/issues/6",
+    "created_at": "2026-10-09T12:00:00Z"
+  },
+  {
+    "number": 7,
+    "title": "Import a club's mailing list archive",
+    "state": "closed",
+    "body": "Closed: out of scope for launch (see architecture/feasibility.md).",
+    "url": "https://github.com/example/trailpost/issues/7",
+    "created_at": "2026-10-10T10:00:00Z"
+  }
+]

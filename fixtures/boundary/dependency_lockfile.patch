@@ -1,0 +1,8 @@
+diff --git a/uv.lock b/uv.lock
+index 1111111..2222222 100644
+--- a/uv.lock
++++ b/uv.lock
+@@ -40,2 +40,2 @@
+ [[package]]
+-version = "1.0.0"
++version = "1.0.1"

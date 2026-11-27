@@ -1,0 +1,63 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nRetrieval quality for reworded duplicates\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nSetup friction and need for API keys\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nEffort and dependencies to build and test\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nChroma's default local embedding model: No key, no server; a one-time model download on first index. Good enough for a few thousand chunks with BM25 beside it\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nThe configured API backend's embedding endpoint: Better embeddings; ClinePass has none, and it makes `dogg demo` need a key\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nBM25 only for the MVP: Simplest; misses differently worded duplicate deferrals, which is the main reason retrieval exists\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nEmbedding model for retrieval\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Chroma's default local embedding model",
+          "ramifications": "No API key and no server are needed, but the first index triggers a one-time model download. Its quality is enough for a few thousand chunks when BM25 runs beside it, though it is weaker than hosted embeddings on subtle rewording.",
+          "scores": [
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "The configured API backend's embedding endpoint",
+          "ramifications": "This gives the best embeddings, but ClinePass has no embedding endpoint, so the feature breaks for those users and `dogg demo` would need a key. Tests would need network access or mocks, and there would be a code path for each backend.",
+          "scores": [
+            5,
+            1,
+            2
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "BM25 only for the MVP",
+          "ramifications": "This is the simplest option, with no model or key. But it misses duplicate deferrals that are worded differently, and catching those is the main reason retrieval exists.",
+          "scores": [
+            1,
+            5,
+            5
+          ]
+        }
+      ],
+      "reason": "The local Chroma model catches reworded duplicates, which is the reason retrieval exists and the case BM25 alone misses. It does this without the API key or backend dependency that breaks ClinePass and `dogg demo`. Its only cost is a one-time download, which is small next to the gaps in the other two options. No search tools were available in this session, so I couldn't check this against existing decisions, and conflicts_with is empty for that reason, not because I confirmed there are none.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

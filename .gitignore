@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+/dogg.toml
+.DS_Store
+
+# Local secrets; copy .env.example and pass it with `uv run --env-file .env`
+.env
+
+# Local clone of the sample bundle; `fixtures/build_sample.py --checkout` makes it
+fixtures/repos/sample/

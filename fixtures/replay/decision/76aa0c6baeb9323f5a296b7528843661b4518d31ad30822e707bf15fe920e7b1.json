@@ -1,0 +1,56 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nDurability if local state is lost\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nVisibility of approval in the repo\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nComplexity of tracking approvals after edits\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nFit with repos as the source of truth\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nA status line under the doc's title, `**Status:** agreed 2026-11-21`, written by `set_doc_lifecycle` and committed as `Approve <path>` on the doc's branch (S5), with `ledger.sqlite` as a cache: Lives in the repo like decisions do, and a reader of the doc sees when it was approved. The line records the approval and is not rewritten by later edits: a doc changed after its approval reads as `draft` to dogg.foo when its content no longer matches the approving commit's, so the gate asks again, while the line still says `agreed` until it is approved again. Adds one line to each approved doc; `superseded` and `retired` use the same line\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\n`ledger.sqlite` only: No change to the repo. Approvals are lost with the state dir, against \"nothing important lives only inside dogg.foo\"\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWhere a doc's approval is recorded\n\nRaised in planning stage 1. G2, G3 and G4 need the user's approval of the plan, the spec or a stage plan (\u00a72.2). `DocRef` has a `lifecycle` with `agreed`, and ledger-mcp has `set_doc_lifecycle` (\u00a76.1), but the spec does not say where that state lives.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "A status line under the doc's title, `**Status:** agreed 2026-11-21`, written by `set_doc_lifecycle` and committed as `Approve <path>` on the doc's branch (S5), with `ledger.sqlite` as a cache",
+          "ramifications": "The approval lives in the repo next to the doc, so it survives losing the state dir and anyone reading the doc can see it. The cost: each approved doc gets one extra line, and dogg.foo has to compare the doc's current content with the approving commit to notice an edit made after approval. Until the doc is approved again, the line can say `agreed` while the gate treats the doc as `draft`.",
+          "scores": [
+            5,
+            5,
+            3,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "`ledger.sqlite` only",
+          "ramifications": "The repo doesn't change, and the approval state stays in a single place. If the state dir is lost, every approval goes with it, so G2\u2013G4 would have to ask again. That goes against the rule that nothing important lives only inside dogg.foo, and nobody reading the repo can see what was approved.",
+          "ratifications": "",
+          "scores": [
+            1,
+            1,
+            4,
+            1
+          ]
+        }
+      ],
+      "reason": "Option 1 scores higher on durability, visibility and fit with repos as the source of truth. It records approvals in commits, as decisions already are under S5. Option 2 is somewhat simpler to keep current after edits, but losing the state dir would wipe out every approval. I had no tools to search the spec or list decisions, so the only conflicts I checked were against IDs named in the input, and I found none.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

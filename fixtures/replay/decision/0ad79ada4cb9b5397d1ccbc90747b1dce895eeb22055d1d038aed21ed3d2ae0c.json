@@ -1,0 +1,67 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nTime saved before the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nQuality assurance of reviewed code\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nRisk of unreviewed code entering main\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nSchedule pressure on later stages\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nPort from `ai-draft`, one module at a time: the user reviews each module before it is committed, and it is trimmed to the MVP and updated for S15\u2013S23 as it moves: Saves most of a day; the review is the price, and every ported module still gets read and agreed\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nWrite stages 0 and 1 fresh, using `ai-draft` only as a reference: Everything is built interactively from the start; stage 1 likely slips to the afternoon of 11-22 and squeezes stages 3\u20134\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nPort `ai-draft` wholesale and review afterwards: Fastest; the same unreviewed code the reset moved off `main`\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nStarting point for stages 0 and 1\n\nAn earlier build of stages 0 and 1, written without the user's review, is kept on the `ai-draft` branch. It covers the models, config, tracing, backends, decision parser and writer, shorthand, gitops, ledger, gate nodes and API, against the spec as it stood before S15\u2013S23.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Port from `ai-draft`, one module at a time: the user reviews each module before it is committed, and it is trimmed to the MVP and updated for S15\u2013S23 as it moves",
+          "ramifications": "Saves most of a day by reusing existing code, while every module is still read and agreed before it reaches `main`. The cost is review time per module, plus the work of trimming it to the MVP and updating it for S15\u2013S23 along the way.",
+          "scores": [
+            4,
+            4,
+            5,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Write stages 0 and 1 fresh, using `ai-draft` only as a reference",
+          "ramifications": "Everything is built with the user from the start, so it fits the current spec and the user knows it well. Stage 1 likely slips to the afternoon of 11-22, which squeezes stages 3\u20134.",
+          "scores": [
+            1,
+            5,
+            5,
+            2
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Port `ai-draft` wholesale and review afterwards",
+          "ramifications": "This is the fastest option, but it puts back on `main` the same unreviewed code the reset took off. It also still targets the spec from before S15\u2013S23, so fixes and review pile up later.",
+          "scores": [
+            5,
+            1,
+            1,
+            5
+          ]
+        }
+      ],
+      "reason": "Porting one module at a time keeps most of the time saved by reuse (4) and the lowest risk of unreviewed code reaching `main` (5), because every module is reviewed before it is committed. Writing fresh gives slightly better assurance but costs the most time and puts the most pressure on stages 3\u20134. Porting wholesale brings back exactly the unreviewed code the reset removed. No decision-lookup tools were available, so I did not check `conflicts_with` against the decision list. Option 3 probably goes against the decision behind the reset, so a reviewer should add that ID. The 11-22 slip date in option 2 is taken as given, even though today is 11-23.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

@@ -1,0 +1,7 @@
+diff --git a/src/tasks.py b/src/tasks.py
+index 1111111..2222222 100644
+--- a/src/tasks.py
++++ b/src/tasks.py
+@@ -5,1 +5,2 @@
+ def run_tests():
++    return subprocess.run(['pytest', '-q'], check=False)

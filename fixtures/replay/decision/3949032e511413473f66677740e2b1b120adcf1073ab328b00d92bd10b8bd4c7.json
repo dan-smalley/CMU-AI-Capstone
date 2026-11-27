@@ -1,0 +1,55 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nEffort to build and rebuild fixtures\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nHow well it shows waves and checks in a demo\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nRisk of breaking existing tests\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nUse of existing reviewed sample state\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nAdd a stage 2 plan (\"Digests\") to the sample: Three tasks: two independent and one that depends on both, so the build shows two waves and a network call for the boundary checks. The sample bundle is rebuilt, and discovery counts in existing tests change\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nBuild stage 0 (\"Skeleton\") as it is: No fixture change. One task, so one wave, and its CI file is a `block` finding on every run\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWhich sample stage the exit builds\n\nRaised in planning stage 3. The sample project has stage plans for stages 0 and 1 only, one task each, and `stage-1` is already built and reviewed (stage 2's recorded threads).\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Add a stage 2 plan (\"Digests\") to the sample",
+          "ramifications": "Three tasks, two independent and one that depends on both, so the build shows two waves and a network call for the boundary checks, and it builds on the reviewed stage-1. The cost is rebuilding the sample bundle and updating the discovery counts in existing tests.",
+          "scores": [
+            2,
+            5,
+            2,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Build stage 0 (\"Skeleton\") as it is",
+          "ramifications": "No fixture change and no test churn. It has only one task, so the demo shows a single wave, and its CI file raises a `block` finding on every run, which buries the check output in noise. It also ignores the reviewed stage-1 state.",
+          "scores": [
+            5,
+            1,
+            5,
+            2
+          ]
+        }
+      ],
+      "reason": "The exit is meant to show waves and checks. Stage 0 has one wave and a `block` finding on every run, so it shows neither well (demo 1 vs 5). The Digests stage builds on the already-reviewed stage-1 (reuse 5 vs 2). Its costs are a bundle rebuild and updating discovery counts in tests (effort 2, risk 2), which are known and limited. No lookup tools were available, so I could not check for conflicts with earlier decisions, and none are flagged.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

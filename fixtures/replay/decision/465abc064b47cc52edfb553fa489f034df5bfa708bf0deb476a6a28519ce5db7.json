@@ -1,0 +1,63 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nEffort to build and test before the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nCoverage of decisions across all due-before points\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nFidelity to the spec's gate model\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nG4 and G5 only, the gates into build and merge: Least to test. The decision inbox has little to gate, since planning docs typically have decisions due \"Before the spec\" (G2) as well as before a stage (G4)\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nG3, G4 and G5: Covers the spec gate as well. Still leaves decisions due before the spec ungated\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nAll five: The gate node is one generic implementation (\u00a74.3), so the cost is fixtures and tests, not code. Every decision, whatever it is due before, lands on a real gate\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWhich gates the MVP enforces\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "G4 and G5 only, the gates into build and merge",
+          "ramifications": "This is the least to build and test. But decisions due \"Before the spec\" (G2) and before the spec gate (G3) have no gate to land on, so the decision inbox has little to enforce for typical planning docs.",
+          "scores": [
+            5,
+            2,
+            2
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "G3, G4 and G5",
+          "ramifications": "This adds the spec gate for a small amount of extra fixture and test work. Decisions due before the spec (G2) and any due at G1 are still not enforced, so the MVP only partly follows the spec's gate model.",
+          "scores": [
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "All five",
+          "ramifications": "Because the gate node is one generic implementation (\u00a74.3), the extra cost is mostly fixtures and tests for G1\u2013G3, not new code. Every decision, whatever stage it is due before, is enforced at a real gate.",
+          "scores": [
+            3,
+            5,
+            5
+          ]
+        }
+      ],
+      "reason": "Option 3 is the only one that scores 5 on both coverage and fidelity, because every due-before point lands on a real gate. It costs one point on effort compared with option 2 and two points compared with option 1, since the generic gate node keeps the extra work to fixtures and tests. This assumes the gate node is generic, as option 3's own description says (\u00a74.3); I had no doc-search or decision-list tools in this run, so I could not check that or look for conflicting decisions.",
+      "recommendation": 3
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

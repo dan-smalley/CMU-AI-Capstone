@@ -1,0 +1,56 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nEffort to build and test before the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nQuality of duplicate and prior-finding detection\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nIndex size and noise\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nFidelity to the check-in's stated corpus\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nKeep \u00a712: markdown on the project's branches and issue bodies. Commits and threads come through the structured tools (`list_commits_since_review`, `list_review_threads`). Re-indexing replaces a branch's chunks, so superseded text drops out: Less to build; duplicate detection, the main reason retrieval exists, is covered by issue bodies\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nAlso index review comments and commit messages: Finds a finding raised before on another PR; more chunks and more noise\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWhat retrieval indexes\n\nCheck-in 3 lists issues, PR comments and commit messages in the corpus; \u00a712 indexes markdown and issue bodies.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Keep \u00a712: markdown on the project's branches and issue bodies. Commits and threads come through the structured tools (`list_commits_since_review`, `list_review_threads`). Re-indexing replaces a branch's chunks, so superseded text drops out",
+          "ramifications": "Least to build and test: one chunker and one replace-on-reindex path. Duplicate detection runs on issue bodies, where findings end up. A finding raised only in a review comment on another PR won't be found by retrieval. The check-in's corpus list would need to be corrected to match.",
+          "scores": [
+            5,
+            3,
+            5,
+            2
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Also index review comments and commit messages",
+          "ramifications": "Can find a finding that was raised before on another PR but never filed as an issue, and it matches the check-in's corpus. It costs two more ingestion paths with their own chunking and staleness rules. Short, conversational comments and commit text add many low-signal chunks that compete with issue bodies in results.",
+          "ratifications_placeholder": "",
+          "scores": [
+            2,
+            4,
+            2,
+            5
+          ]
+        }
+      ],
+      "reason": "I recommend option 1. Retrieval exists mainly for duplicate detection, and issue bodies cover most of that. Commits and threads can already be reached through the structured tools, so option 1 scores higher on effort (5 vs 2) and on size and noise (5 vs 2), and loses only a little on detection quality (3 vs 4). Its real cost is fidelity to the check-in (2 vs 5), so if it's chosen, Check-in 3 should be amended to match \u00a712. I had no access to search_docs or list_decisions, so I couldn't check these options against existing decisions; conflicts_with is left empty for that reason, not because I confirmed there are no conflicts.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

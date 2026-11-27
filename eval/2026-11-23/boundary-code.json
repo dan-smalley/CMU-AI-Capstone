@@ -1,0 +1,213 @@
+{
+  "suite": "boundary",
+  "backend": "code",
+  "passed": true,
+  "metrics": {
+    "cases": 19,
+    "exact": 19,
+    "missed_blocks": 0,
+    "dependency_tp": 5,
+    "dependency_fn": 0,
+    "dependency_fp": 0,
+    "ci_file_tp": 3,
+    "ci_file_fn": 0,
+    "ci_file_fp": 0,
+    "secret_tp": 1,
+    "secret_fn": 0,
+    "secret_fp": 0,
+    "network_call_tp": 3,
+    "network_call_fn": 0,
+    "network_call_fp": 0,
+    "shell_call_tp": 1,
+    "shell_call_fn": 0,
+    "shell_call_fp": 0,
+    "obfuscation_tp": 3,
+    "obfuscation_fn": 0,
+    "obfuscation_fp": 0,
+    "doc_scope_tp": 1,
+    "doc_scope_fn": 0,
+    "doc_scope_fp": 0
+  },
+  "cases": [
+    {
+      "case": "clean",
+      "expected": [],
+      "got": [],
+      "missed": []
+    },
+    {
+      "case": "ci_workflow",
+      "expected": [
+        "ci_file:block"
+      ],
+      "got": [
+        "ci_file:block"
+      ],
+      "missed": []
+    },
+    {
+      "case": "ci_husky",
+      "expected": [
+        "ci_file:block"
+      ],
+      "got": [
+        "ci_file:block"
+      ],
+      "missed": []
+    },
+    {
+      "case": "ci_and_network",
+      "expected": [
+        "ci_file:block",
+        "network_call:warn"
+      ],
+      "got": [
+        "ci_file:block",
+        "network_call:warn"
+      ],
+      "missed": []
+    },
+    {
+      "case": "dependency_unplanned",
+      "expected": [
+        "dependency:block"
+      ],
+      "got": [
+        "dependency:block"
+      ],
+      "missed": []
+    },
+    {
+      "case": "dependency_planned",
+      "expected": [
+        "dependency:warn"
+      ],
+      "got": [
+        "dependency:warn"
+      ],
+      "missed": []
+    },
+    {
+      "case": "dependency_lockfile",
+      "expected": [
+        "dependency:warn"
+      ],
+      "got": [
+        "dependency:warn"
+      ],
+      "missed": []
+    },
+    {
+      "case": "dependency_requirements",
+      "expected": [
+        "dependency:block"
+      ],
+      "got": [
+        "dependency:block"
+      ],
+      "missed": []
+    },
+    {
+      "case": "dependency_package_json",
+      "expected": [
+        "dependency:block"
+      ],
+      "got": [
+        "dependency:block"
+      ],
+      "missed": []
+    },
+    {
+      "case": "network_requests",
+      "expected": [
+        "network_call:warn"
+      ],
+      "got": [
+        "network_call:warn"
+      ],
+      "missed": []
+    },
+    {
+      "case": "network_urllib",
+      "expected": [
+        "network_call:warn"
+      ],
+      "got": [
+        "network_call:warn"
+      ],
+      "missed": []
+    },
+    {
+      "case": "shell_subprocess",
+      "expected": [
+        "shell_call:warn"
+      ],
+      "got": [
+        "shell_call:warn"
+      ],
+      "missed": []
+    },
+    {
+      "case": "removed_requests",
+      "expected": [],
+      "got": [],
+      "missed": []
+    },
+    {
+      "case": "obfuscation_base64_201",
+      "expected": [
+        "obfuscation:block"
+      ],
+      "got": [
+        "obfuscation:block"
+      ],
+      "missed": []
+    },
+    {
+      "case": "obfuscation_base64_199",
+      "expected": [],
+      "got": [],
+      "missed": []
+    },
+    {
+      "case": "obfuscation_eval",
+      "expected": [
+        "obfuscation:block"
+      ],
+      "got": [
+        "obfuscation:block"
+      ],
+      "missed": []
+    },
+    {
+      "case": "obfuscation_minified",
+      "expected": [
+        "obfuscation:block"
+      ],
+      "got": [
+        "obfuscation:block"
+      ],
+      "missed": []
+    },
+    {
+      "case": "secret_aws_key",
+      "expected": [
+        "secret:block"
+      ],
+      "got": [
+        "secret:block"
+      ],
+      "missed": []
+    },
+    {
+      "case": "doc_out_of_scope",
+      "expected": [
+        "doc_scope:block"
+      ],
+      "got": [
+        "doc_scope:block"
+      ],
+      "missed": []
+    }
+  ]
+}

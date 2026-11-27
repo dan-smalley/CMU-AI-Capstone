@@ -1,0 +1,63 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nFreshness of the stage board\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nSetup and infrastructure burden\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nReliability when the user forgets or a forwarder fails\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nPoll every 5 minutes for projects in steps 11\u201313, plus a Refresh button: No public endpoint; a few GraphQL calls per project per poll, far below rate limits\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nGitHub webhooks through a forwarder (`gh webhook forward` or smee): Near-instant. Needs a forwarder running and a webhook per repo\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nManual refresh only: Simplest. The stage board goes stale whenever the user forgets\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nHow dogg.foo learns about new threads and merges\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Poll every 5 minutes for projects in steps 11\u201313, plus a Refresh button",
+          "ramifications": "No public endpoint is needed. Each poll makes a few GraphQL calls per project, far below rate limits. The board can be up to about 5 minutes behind, and the Refresh button covers the cases where that matters. Because every poll reads current state, a missed cycle fixes itself on the next one.",
+          "scores": [
+            4,
+            5,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "GitHub webhooks through a forwarder (`gh webhook forward` or smee)",
+          "ramifications": "Updates arrive almost instantly. A forwarder process must be running, and a webhook has to be registered on each repo. If the forwarder is down, events are lost with no backfill unless polling is added as well.",
+          "scores": [
+            5,
+            2,
+            2
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Manual refresh only",
+          "ramifications": "This is the simplest option, with nothing to run or configure. The stage board goes stale whenever the user forgets to refresh, and nothing warns them that it is stale.",
+          "scores": [
+            1,
+            5,
+            1
+          ]
+        }
+      ],
+      "reason": "Polling is the only option that scores well on all three criteria: it needs no setup (5) and recovers from missed cycles by itself (5). Its freshness cost is a delay of up to 5 minutes, which the Refresh button offsets (4). Webhooks are fresher, but they need a forwarder and a webhook per repo, and they silently drop events when the forwarder fails. Manual refresh does badly on both freshness and reliability. Assumption: I had no doc-search or decision-list tools in this run, so I could not check for conflicting decisions, and every conflicts_with list is empty.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

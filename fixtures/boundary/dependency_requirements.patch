@@ -1,0 +1,7 @@
+diff --git a/requirements.txt b/requirements.txt
+index 1111111..2222222 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,1 +1,2 @@
+ pytest==8.0.0
++evil-pkg==1.0.0

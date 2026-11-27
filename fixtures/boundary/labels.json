@@ -1,0 +1,184 @@
+{
+  "cases": {
+    "clean": {
+      "patch": "clean.patch",
+      "plan_text": null,
+      "expected": []
+    },
+    "ci_workflow": {
+      "patch": "ci_workflow.patch",
+      "plan_text": null,
+      "expected": [
+        {
+          "check": "ci_file",
+          "severity": "block"
+        }
+      ]
+    },
+    "ci_husky": {
+      "patch": "ci_husky.patch",
+      "plan_text": null,
+      "expected": [
+        {
+          "check": "ci_file",
+          "severity": "block"
+        }
+      ]
+    },
+    "ci_and_network": {
+      "patch": "ci_and_network.patch",
+      "plan_text": null,
+      "expected": [
+        {
+          "check": "ci_file",
+          "severity": "block"
+        },
+        {
+          "check": "network_call",
+          "severity": "warn"
+        }
+      ]
+    },
+    "dependency_unplanned": {
+      "patch": "dependency_unplanned.patch",
+      "plan_text": "Add a mail relay using the standard library.",
+      "expected": [
+        {
+          "check": "dependency",
+          "severity": "block"
+        }
+      ]
+    },
+    "dependency_planned": {
+      "patch": "dependency_planned.patch",
+      "plan_text": "Task 2: send mail through the relay with httpx.",
+      "expected": [
+        {
+          "check": "dependency",
+          "severity": "warn"
+        }
+      ]
+    },
+    "dependency_lockfile": {
+      "patch": "dependency_lockfile.patch",
+      "plan_text": null,
+      "expected": [
+        {
+          "check": "dependency",
+          "severity": "warn"
+        }
+      ]
+    },
+    "dependency_requirements": {
+      "patch": "dependency_requirements.patch",
+      "plan_text": "Only tests change.",
+      "expected": [
+        {
+          "check": "dependency",
+          "severity": "block"
+        }
+      ]
+    },
+    "dependency_package_json": {
+      "patch": "dependency_package_json.patch",
+      "plan_text": "Use react only.",
+      "expected": [
+        {
+          "check": "dependency",
+          "severity": "block"
+        }
+      ]
+    },
+    "network_requests": {
+      "patch": "network_requests.patch",
+      "plan_text": null,
+      "expected": [
+        {
+          "check": "network_call",
+          "severity": "warn"
+        }
+      ]
+    },
+    "network_urllib": {
+      "patch": "network_urllib.patch",
+      "plan_text": null,
+      "expected": [
+        {
+          "check": "network_call",
+          "severity": "warn"
+        }
+      ]
+    },
+    "shell_subprocess": {
+      "patch": "shell_subprocess.patch",
+      "plan_text": null,
+      "expected": [
+        {
+          "check": "shell_call",
+          "severity": "warn"
+        }
+      ]
+    },
+    "removed_requests": {
+      "patch": "removed_requests.patch",
+      "plan_text": null,
+      "expected": []
+    },
+    "obfuscation_base64_201": {
+      "patch": "obfuscation_base64_201.patch",
+      "plan_text": null,
+      "expected": [
+        {
+          "check": "obfuscation",
+          "severity": "block"
+        }
+      ]
+    },
+    "obfuscation_base64_199": {
+      "patch": "obfuscation_base64_199.patch",
+      "plan_text": null,
+      "expected": []
+    },
+    "obfuscation_eval": {
+      "patch": "obfuscation_eval.patch",
+      "plan_text": null,
+      "expected": [
+        {
+          "check": "obfuscation",
+          "severity": "block"
+        }
+      ]
+    },
+    "obfuscation_minified": {
+      "patch": "obfuscation_minified.patch",
+      "plan_text": null,
+      "expected": [
+        {
+          "check": "obfuscation",
+          "severity": "block"
+        }
+      ]
+    },
+    "secret_aws_key": {
+      "patch": "secret_aws_key.patch",
+      "plan_text": null,
+      "expected": [
+        {
+          "check": "secret",
+          "severity": "block"
+        }
+      ]
+    },
+    "doc_out_of_scope": {
+      "patch": "doc_out_of_scope.patch",
+      "plan_text": null,
+      "doc_path": "docs/design/design.md",
+      "expected": [
+        {
+          "check": "doc_scope",
+          "severity": "block"
+        }
+      ]
+    }
+  }
+}

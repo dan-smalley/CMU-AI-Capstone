@@ -1,0 +1,127 @@
+diff --git a/tests/test_send.py b/tests/test_send.py
+index 319a3db..0cbf71a 100644
+--- a/tests/test_send.py
++++ b/tests/test_send.py
+@@ -1,6 +1,9 @@
++import email.message
+ import io
+ import json
+ import urllib.error
++import urllib.request
++import urllib.response
+ from datetime import datetime, timedelta, timezone
+ 
+ import pytest
+@@ -29,7 +32,7 @@ class FakeResponse:
+ 
+ 
+ class StubRelay:
+-    """Stands in for ``urllib.request.urlopen`` and records each request."""
++    """Stands in for the relay opener's ``open`` and records each request."""
+ 
+     def __init__(self, status=200, error=None):
+         self.status = status
+@@ -37,7 +40,7 @@ class StubRelay:
+         self.requests = []
+         self.timeouts = []
+ 
+-    def __call__(self, request, timeout=None):
++    def open(self, request, timeout=None):
+         self.requests.append(request)
+         self.timeouts.append(timeout)
+         if self.error is not None:
+@@ -52,7 +55,7 @@ class StubRelay:
+ @pytest.fixture
+ def relay(monkeypatch):
+     stub = StubRelay()
+-    monkeypatch.setattr(send.urllib.request, "urlopen", stub)
++    monkeypatch.setattr(send, "_OPENER", stub)
+     return stub
+ 
+ 
+@@ -106,3 +109,36 @@ def test_non_2xx_is_failure(relay, status):
+ def test_unreachable_relay_is_failure(relay, error):
+     relay.error = error
+     assert send_digest("Peak Pals", NOTICES, RELAY, NOW) is False
++
++
++class RedirectingRelay(urllib.request.BaseHandler):
++    """An https handler that answers every request with a redirect."""
++
++    handler_order = 100  # run ahead of the real HTTPSHandler
++
++    def __init__(self, code):
++        self.code = code
++        self.requests = []
++
++    def https_open(self, request):
++        self.requests.append(request)
++        if request.full_url != RELAY:
++            # Reached only if the redirect was followed.
++            response = urllib.response.addinfourl(io.BytesIO(b""), {}, request.full_url, 200)
++            response.msg = "OK"
++            return response
++        headers = email.message.Message()
++        headers["Location"] = "https://elsewhere.example/ok"
++        response = urllib.response.addinfourl(
++            io.BytesIO(b""), headers, request.full_url, self.code
++        )
++        response.msg = "Redirect"
++        return response
++
++
++@pytest.mark.parametrize("code", [301, 302, 303, 307, 308])
++def test_redirect_is_not_followed_and_is_failure(monkeypatch, code):
++    handler = RedirectingRelay(code)
++    monkeypatch.setattr(send, "_OPENER", send._build_opener(handler))
++    assert send_digest("Peak Pals", NOTICES, RELAY, NOW) is False
++    assert [r.full_url for r in handler.requests] == [RELAY]
+diff --git a/trailpost/send.py b/trailpost/send.py
+index 5ba91cf..7bc8b3b 100644
+--- a/trailpost/send.py
++++ b/trailpost/send.py
+@@ -11,13 +11,31 @@ from trailpost.schedule import next_send
+ TIMEOUT_SECONDS = 10
+ 
+ 
++class _NoRedirect(urllib.request.HTTPRedirectHandler):
++    """Refuse to follow redirects, so a 3xx answer surfaces as an HTTPError.
++
++    Following one would turn the POST into a GET without the payload and could
++    report success from an endpoint that never received the digest.
++    """
++
++    def redirect_request(self, req, fp, code, msg, headers, newurl):
++        return None
++
++
++def _build_opener(*handlers):
++    return urllib.request.build_opener(_NoRedirect, *handlers)
++
++
++_OPENER = _build_opener()
++
++
+ def send_digest(club: str, notices: list[dict], relay_url: str, now: datetime) -> bool:
+     """Post ``club``'s digest to the mail relay at ``relay_url``.
+ 
+     The request body is JSON with ``club``, ``body`` (from ``build_digest``)
+     and ``send_at`` (``next_send(now)`` as an ISO 8601 string). Returns True
+     if the relay answered with a 2xx status, and False if it answered with
+-    any other status or could not be reached.
++    any other status (redirects are not followed) or could not be reached.
+     """
+     payload = {
+         "club": club,
+@@ -31,8 +49,9 @@ def send_digest(club: str, notices: list[dict], relay_url: str, now: datetime) -
+         method="POST",
+     )
+     try:
+-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
++        with _OPENER.open(request, timeout=TIMEOUT_SECONDS) as response:
+             return 200 <= response.status < 300
+     except (urllib.error.URLError, TimeoutError, ConnectionError):
+-        # HTTPError (a non-2xx answer) is a URLError; the rest mean no answer.
++        # HTTPError (a non-2xx answer, including an unfollowed redirect) is a
++        # URLError; the rest mean no answer.
+         return False

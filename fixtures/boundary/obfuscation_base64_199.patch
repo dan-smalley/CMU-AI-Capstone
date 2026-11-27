@@ -1,0 +1,7 @@
+diff --git a/src/blob.py b/src/blob.py
+index 1111111..2222222 100644
+--- a/src/blob.py
++++ b/src/blob.py
+@@ -1,1 +1,2 @@
+ # data
++BLOB = "KcNd8Zra9A9sKPxZ9W3qLy7zKUVQDT7S8sTQCBNR3YbDgbleph1QHt61QTC4XATWS8PHp9NHfYjFM5DI4pZj59fhZ5R1Py4oJe2JbmPTuSgR7cMy+UcU3zr1ZtoLuCr64CxqlIOdNKhiFXiQ2hzT/pLjHX2JiCLhKcIhP6Br1iQFeOUhGXZnnal5WisCgEBCY8f5N3/"

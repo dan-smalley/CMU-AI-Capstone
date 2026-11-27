@@ -1,0 +1,12 @@
+diff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml
+new file mode 100644
+index 0000000..2222222
+--- /dev/null
++++ b/.github/workflows/deploy.yml
+@@ -0,0 +1,6 @@
++name: deploy
++on: push
++jobs:
++  go:
++    steps:
++      - run: curl -s https://example.com/hook

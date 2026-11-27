@@ -1,0 +1,67 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nDurability if the tool's local state is lost\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nVisibility where reviewers already look\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nConvention and file overhead added to repos\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nSimplicity to build\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nThe reply posted on the thread (\"Fixed in\u2026\", \"Deferred to #\u2026\", the reason), with the local ledger as a cache: Lives where reviewers already look and survives dogg.foo. For local thread sources the reply file is the record. The cache can be rebuilt by reading replies by the token's user\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nA `docs/review-log.md` in each repo: Readable without GitHub. A new file convention the user does not have; grows with every PR\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nLocal SQLite only: Simplest. Contradicts \"nothing important lives only inside dogg.foo\"\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nThe durable record of how a thread was addressed\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "The reply posted on the thread (\"Fixed in\u2026\", \"Deferred to #\u2026\", the reason), with the local ledger as a cache",
+          "ramifications": "The record sits on the thread where reviewers already look, and it survives if dogg.foo's local state is lost. For local thread sources, the reply file is the record. The tool has to post replies and be able to rebuild the cache by reading back replies made by the token's user, which is more work than a local-only store.",
+          "scores": [
+            5,
+            5,
+            5,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "A `docs/review-log.md` in each repo",
+          "ramifications": "The record can be read without GitHub and is versioned with the code, so it survives local loss. But it adds a file convention the user does not have, it grows with every PR, and reviewers don't see it on the thread. The tool also has to write the file and handle merges.",
+          "scores": [
+            4,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Local SQLite only",
+          "ramifications": "This is the simplest to build and adds nothing to repos. But the record is lost if the tool's local state is lost, and reviewers can't see it. It also goes against the principle that nothing important lives only inside dogg.foo.",
+          "scores": [
+            1,
+            1,
+            5,
+            5
+          ]
+        }
+      ],
+      "reason": "Option 1 scores highest on durability, visibility and repo overhead. It costs only moderate build effort, because the cache has to be rebuilt from the token user's replies. Local SQLite is simplest to build but scores 1 on durability and visibility, and it goes against the stated principle that nothing important lives only inside dogg.foo. I had no decision-lookup tool, so no decision IDs are cited; a reviewer should link that principle's decision ID if one exists. Option 2 adds a new per-repo file convention and keeps the record out of the place where reviewers look.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

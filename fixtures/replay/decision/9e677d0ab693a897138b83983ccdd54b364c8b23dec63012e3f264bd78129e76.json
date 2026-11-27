@@ -1,0 +1,788 @@
+{
+  "calls": [
+    {
+      "arguments": {
+        "project": "sample",
+        "query": "notice board posts members spam login"
+      },
+      "name": "search_docs",
+      "result": {
+        "result": [
+          {
+            "anchor": {
+              "branch": "issues",
+              "commit": null,
+              "heading": "<untrusted source=\"issues:issues/2:heading\">\n#2 Choose the database\n</untrusted>",
+              "line": 1,
+              "path": "issues/2"
+            },
+            "doc": "issues/2",
+            "score": 1,
+            "text": "<untrusted source=\"issues:issues/2\">\nChoose the database\n\nSettled by S1: SQLite, one file per board.\n</untrusted>"
+          },
+          {
+            "anchor": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "<untrusted source=\"docs/planning-2026-10:spec/README.md:heading\">\nReview log\n</untrusted>",
+              "line": 56,
+              "path": "spec/README.md"
+            },
+            "doc": "spec/README.md",
+            "score": 0.949139,
+            "text": "<untrusted source=\"docs/planning-2026-10:spec/README.md\">\n### Review log\n\nS2: b \u2014 expiry keeps the board honest, 2026-10-07\n</untrusted>"
+          },
+          {
+            "anchor": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "<untrusted source=\"docs/planning-2026-10:docs/superpowers/plans/stage-1.md:heading\">\nTask 1 \u2014 Post a notice\n</untrusted>",
+              "line": 3,
+              "path": "docs/superpowers/plans/stage-1.md"
+            },
+            "doc": "docs/superpowers/plans/stage-1.md",
+            "score": 0.71314,
+            "text": "<untrusted source=\"docs/planning-2026-10:docs/superpowers/plans/stage-1.md\">\n### Task 1 \u2014 Post a notice\n\n**Depends on:** none\n</untrusted>"
+          },
+          {
+            "anchor": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "<untrusted source=\"docs/planning-2026-10:spec/README.md:heading\">\nS2 \u2014 Notice expiry\n</untrusted>",
+              "line": 31,
+              "path": "spec/README.md"
+            },
+            "doc": "spec/README.md",
+            "score": 0.544898,
+            "text": "<untrusted source=\"docs/planning-2026-10:spec/README.md\">\n### S2 \u2014 Notice expiry\n\n**decided 2026-10-07, (b) Expire after 30 days**\n</untrusted>"
+          },
+          {
+            "anchor": {
+              "branch": "issues",
+              "commit": null,
+              "heading": "<untrusted source=\"issues:issues/4:heading\">\n#4 Filter expired notices in the database query\n</untrusted>",
+              "line": 1,
+              "path": "issues/4"
+            },
+            "doc": "issues/4",
+            "score": 0.377437,
+            "text": "<untrusted source=\"issues:issues/4\">\nFilter expired notices in the database query\n\nNotices expire after 30 days (S2). Listing a board should not load expired notices only to drop them; filter on `posted_at` in SQL.\n</untrusted>"
+          },
+          {
+            "anchor": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "<untrusted source=\"docs/planning-2026-10:reports/prior-art.md:heading\">\nPrior art\n</untrusted>",
+              "line": 1,
+              "path": "reports/prior-art.md"
+            },
+            "doc": "reports/prior-art.md",
+            "score": 0.262537,
+            "text": "<untrusted source=\"docs/planning-2026-10:reports/prior-art.md\">\n# Prior art\n\nClub mailing lists and group chats are what people use today. Neither keeps a closure notice\nfindable after a week.\n</untrusted>"
+          },
+          {
+            "anchor": {
+              "branch": "main",
+              "commit": "00ce6f8dc90f0f2815d4a4d1e16f4410f2537b76",
+              "heading": "<untrusted source=\"main:reports/prior-art.md:heading\">\nPrior art\n</untrusted>",
+              "line": 1,
+              "path": "reports/prior-art.md"
+            },
+            "doc": "reports/prior-art.md",
+            "score": 0.262537,
+            "text": "<untrusted source=\"main:reports/prior-art.md\">\n# Prior art\n\nClub mailing lists and group chats are what people use today. Neither keeps a closure notice\nfindable after a week.\n</untrusted>"
+          },
+          {
+            "anchor": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "<untrusted source=\"docs/planning-2026-10:docs/superpowers/plans/stage-2.md:heading\">\nTask 3 \u2014 Send the digest\n</untrusted>",
+              "line": 21,
+              "path": "docs/superpowers/plans/stage-2.md"
+            },
+            "doc": "docs/superpowers/plans/stage-2.md",
+            "score": 0.155319,
+            "text": "<untrusted source=\"docs/planning-2026-10:docs/superpowers/plans/stage-2.md\">\n### Task 3 \u2014 Send the digest\n\n**Depends on:** Task 1, Task 2\n\nAdd `trailpost/send.py` with `send_digest(club: str, notices: list[dict], relay_url: str,\nnow: datetime) -> bool`. It builds the digest with `build_digest`, and posts it as JSON\n(`{\"club\", \"body\", \"send_at\"}`, `send_at` from `next_send`) to the club's mail relay with\n`urllib.request`. It returns whether the relay answered 2xx. Add tests that stub the relay.\n</untrusted>"
+          }
+        ]
+      }
+    },
+    {
+      "arguments": {
+        "project": "sample"
+      },
+      "name": "list_decisions",
+      "result": {
+        "result": [
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:N1:decide_by\">\nSam, before design\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:design",
+            "gate_unmapped": false,
+            "id": "N1",
+            "options": [
+              {
+                "conflicts_with": [],
+                "key": "a",
+                "label": "<untrusted source=\"decision:N1:option:0\">\nTrailpost\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:N1:option:0:ramifications\">\nThe .com is registered; the .app is free\n</untrusted>",
+                "scores": {}
+              },
+              {
+                "conflicts_with": [],
+                "key": "b",
+                "label": "<untrusted source=\"decision:N1:option:1\">\nCairn\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:N1:option:1:ramifications\">\nShort, but collides with an existing package\n</untrusted>",
+                "scores": {}
+              }
+            ],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:N1:question\">\nProduct name\n</untrusted>",
+            "recommendation": "a",
+            "record_commit": null,
+            "source": {
+              "branch": "main",
+              "commit": "00ce6f8dc90f0f2815d4a4d1e16f4410f2537b76",
+              "heading": "N1 \u2014 Product name",
+              "line": 3,
+              "path": "docs/naming.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S1:decide_by\">\nBefore planning\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:roadmap",
+            "gate_unmapped": false,
+            "id": "S1",
+            "options": [
+              {
+                "conflicts_with": [],
+                "key": "a",
+                "label": "<untrusted source=\"decision:S1:option:0\">\nSQLite\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:S1:option:0:ramifications\">\nOne file, enough for one club at a time\n</untrusted>",
+                "scores": {}
+              },
+              {
+                "conflicts_with": [],
+                "key": "b",
+                "label": "<untrusted source=\"decision:S1:option:1\">\nPostgres\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:S1:option:1:ramifications\">\nMore to run, more room to grow\n</untrusted>",
+                "scores": {}
+              }
+            ],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S1:question\">\nDatabase\n</untrusted>",
+            "recommendation": "a",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "S1 \u2014 Database",
+              "line": 7,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": {
+              "decided_by": "Sam Rivera",
+              "decided_on": "2026-10-07",
+              "note": "<untrusted source=\"decision:S2:note\">\nexpiry keeps the board honest\n</untrusted>",
+              "option": "b",
+              "write_in": null
+            },
+            "decide_by_raw": "<untrusted source=\"decision:S2:decide_by\">\nBefore Stage 1\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:stage:1",
+            "gate_unmapped": false,
+            "id": "S2",
+            "options": [
+              {
+                "conflicts_with": [],
+                "key": "a",
+                "label": "<untrusted source=\"decision:S2:option:0\">\nNever expire\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:S2:option:0:ramifications\">\nThe board fills up\n</untrusted>",
+                "scores": {}
+              },
+              {
+                "conflicts_with": [],
+                "key": "b",
+                "label": "<untrusted source=\"decision:S2:option:1\">\nExpire after 30 days\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:S2:option:1:ramifications\">\nOfficers can renew a notice that still matters\n</untrusted>",
+                "scores": {}
+              }
+            ],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S2:question\">\nNotice expiry\n</untrusted>",
+            "recommendation": "b",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "S2 \u2014 Notice expiry",
+              "line": 8,
+              "path": "spec/README.md"
+            },
+            "status": "decided"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S3:decide_by\">\nPhase 2\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:stage:2",
+            "gate_unmapped": false,
+            "id": "S3",
+            "options": [],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S3:question\">\nSearch\n</untrusted>",
+            "recommendation": "<untrusted source=\"decision:S3:key\">\na\n</untrusted>",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": null,
+              "line": 9,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S4:decide_by\">\nBefore phase 3\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:stage:3",
+            "gate_unmapped": false,
+            "id": "S4",
+            "options": [],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S4:question\">\nPhoto storage\n</untrusted>",
+            "recommendation": "<untrusted source=\"decision:S4:key\">\na\n</untrusted>",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": null,
+              "line": 10,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S5:decide_by\">\nBefore merge\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:merge:*",
+            "gate_unmapped": false,
+            "id": "S5",
+            "options": [
+              {
+                "conflicts_with": [],
+                "key": "a",
+                "label": "<untrusted source=\"decision:S5:option:0\">\nEveryone\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:S5:option:0:ramifications\">\nQuick, and open to abuse\n</untrusted>",
+                "scores": {}
+              },
+              {
+                "conflicts_with": [],
+                "key": "b",
+                "label": "<untrusted source=\"decision:S5:option:1\">\nOfficers only\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:S5:option:1:ramifications\">\nSlower, and accountable\n</untrusted>",
+                "scores": {}
+              }
+            ],
+            "origin": "parsed",
+            "parse_warnings": [
+              "S5 has conflicting answers: a in the Decided column; b in the decided marker. It stays open."
+            ],
+            "question": "<untrusted source=\"decision:S5:question\">\nModeration queue\n</untrusted>",
+            "recommendation": "b",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "S5 \u2014 Moderation queue",
+              "line": 11,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S6:decide_by\">\nStage 2\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:stage:2",
+            "gate_unmapped": false,
+            "id": "S6",
+            "options": [
+              {
+                "conflicts_with": [],
+                "key": "a",
+                "label": "<untrusted source=\"decision:S6:option:0\">\nWeekly\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:S6:option:0:ramifications\">\nLow noise\n</untrusted>",
+                "scores": {}
+              },
+              {
+                "conflicts_with": [],
+                "key": "b",
+                "label": "<untrusted source=\"decision:S6:option:1\">\nDaily\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:S6:option:1:ramifications\">\nClosures reach people sooner\n</untrusted>",
+                "scores": {}
+              }
+            ],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S6:question\">\nEmail digests\n</untrusted>",
+            "recommendation": "a",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "S6 \u2014 Email digests",
+              "line": 12,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S7:decide_by\">\nOnce S6 is answered\n</untrusted>",
+            "depends_on": [
+              "S6"
+            ],
+            "discussion_id": null,
+            "gate": "before:stage:2",
+            "gate_unmapped": false,
+            "id": "S7",
+            "options": [],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S7:question\">\nDigest schedule\n</untrusted>",
+            "recommendation": "<untrusted source=\"decision:S7:key\">\na\n</untrusted>",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": null,
+              "line": 13,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S8:decide_by\">\nAfter S7\n</untrusted>",
+            "depends_on": [
+              "S7"
+            ],
+            "discussion_id": null,
+            "gate": "before:stage:2",
+            "gate_unmapped": false,
+            "id": "S8",
+            "options": [],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S8:question\">\nDigest template\n</untrusted>",
+            "recommendation": "<untrusted source=\"decision:S8:key\">\na\n</untrusted>",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": null,
+              "line": 14,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S9:decide_by\">\nWhen the budget allows\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": null,
+            "gate_unmapped": true,
+            "id": "S9",
+            "options": [],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S9:question\">\nAnalytics\n</untrusted>",
+            "recommendation": "<untrusted source=\"decision:S9:key\">\na\n</untrusted>",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": null,
+              "line": 15,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": null,
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": null,
+            "gate_unmapped": false,
+            "id": "S10",
+            "options": [],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S10:question\">\nDark mode\n</untrusted>",
+            "recommendation": "<untrusted source=\"decision:S10:key\">\na\n</untrusted>",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": null,
+              "line": 16,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S11:decide_by\">\nBefore the PR merges\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:merge:*",
+            "gate_unmapped": false,
+            "id": "S11",
+            "options": [],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S11:question\">\nRelease checklist\n</untrusted>",
+            "recommendation": "<untrusted source=\"decision:S11:key\">\na\n</untrusted>",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": null,
+              "line": 17,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S12:decide_by\">\nBefore the design reference\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:design",
+            "gate_unmapped": false,
+            "id": "S12",
+            "options": [],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S12:question\">\nDoc style\n</untrusted>",
+            "recommendation": "<untrusted source=\"decision:S12:key\">\na\n</untrusted>",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": null,
+              "line": 18,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S13:decide_by\">\nBefore spec\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:spec",
+            "gate_unmapped": false,
+            "id": "S13",
+            "options": [],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S13:question\">\nSpec review\n</untrusted>",
+            "recommendation": "<untrusted source=\"decision:S13:key\">\na\n</untrusted>",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": null,
+              "line": 19,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:S14:decide_by\">\nBefore the roadmap\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:roadmap",
+            "gate_unmapped": false,
+            "id": "S14",
+            "options": [],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:S14:question\">\nPlanning cadence\n</untrusted>",
+            "recommendation": "<untrusted source=\"decision:S14:key\">\na\n</untrusted>",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": null,
+              "line": 20,
+              "path": "spec/README.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:A1:decide_by\">\nSam, before the spec\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:spec",
+            "gate_unmapped": false,
+            "id": "A1",
+            "options": [
+              {
+                "conflicts_with": [],
+                "key": "a",
+                "label": "<untrusted source=\"decision:A1:option:0\">\nOne small VM\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:A1:option:0:ramifications\">\nCheap and simple\n</untrusted>",
+                "scores": {}
+              },
+              {
+                "conflicts_with": [],
+                "key": "b",
+                "label": "<untrusted source=\"decision:A1:option:1\">\nA managed platform\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:A1:option:1:ramifications\">\nLess to run, costs more\n</untrusted>",
+                "scores": {}
+              }
+            ],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:A1:question\">\nHosting\n</untrusted>",
+            "recommendation": "b",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "A1 \u2014 Hosting",
+              "line": 3,
+              "path": "trailpost-design-reference.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": {
+              "decided_by": "Sam Rivera",
+              "decided_on": "2026-10-05",
+              "note": null,
+              "option": "a",
+              "write_in": null
+            },
+            "decide_by_raw": "<untrusted source=\"decision:A2:decide_by\">\nbefore the design reference\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:design",
+            "gate_unmapped": false,
+            "id": "A2",
+            "options": [
+              {
+                "conflicts_with": [],
+                "key": "a",
+                "label": "<untrusted source=\"decision:A2:option:0\">\nA hosted tile service\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:A2:option:0:ramifications\">\nPay per view\n</untrusted>",
+                "scores": {}
+              },
+              {
+                "conflicts_with": [],
+                "key": "b",
+                "label": "<untrusted source=\"decision:A2:option:1\">\nSelf-hosted tiles\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:A2:option:1:ramifications\">\nFree to serve, large to store\n</untrusted>",
+                "scores": {}
+              }
+            ],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:A2:question\">\nMap tiles\n</untrusted>",
+            "recommendation": null,
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "A2 \u2014 Map tiles",
+              "line": 14,
+              "path": "trailpost-design-reference.md"
+            },
+            "status": "decided"
+          },
+          {
+            "answer": null,
+            "decide_by_raw": "<untrusted source=\"decision:P1:decide_by\">\nSam, before the spec\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:spec",
+            "gate_unmapped": false,
+            "id": "P1",
+            "options": [
+              {
+                "conflicts_with": [],
+                "key": "a",
+                "label": "<untrusted source=\"decision:P1:option:0\">\nInvite only\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:P1:option:0:ramifications\">\nSlow start, no spam\n</untrusted>",
+                "scores": {}
+              },
+              {
+                "conflicts_with": [],
+                "key": "b",
+                "label": "<untrusted source=\"decision:P1:option:1\">\nOpen sign-up\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:P1:option:1:ramifications\">\nFast start, needs moderation\n</untrusted>",
+                "scores": {}
+              }
+            ],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:P1:question\">\nHow do clubs sign up?\n</untrusted>",
+            "recommendation": "a",
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "**P1.** How do clubs sign up?",
+              "line": 3,
+              "path": "trailpost-implementation-plan.md"
+            },
+            "status": "open"
+          },
+          {
+            "answer": {
+              "decided_by": "Sam Rivera",
+              "decided_on": "2026-10-09",
+              "note": "<untrusted source=\"decision:P2:note\">\ntwo roles are enough\n</untrusted>",
+              "option": "a",
+              "write_in": null
+            },
+            "decide_by_raw": "<untrusted source=\"decision:P2:decide_by\">\nbefore the roadmap\n</untrusted>",
+            "depends_on": [],
+            "discussion_id": null,
+            "gate": "before:roadmap",
+            "gate_unmapped": false,
+            "id": "P2",
+            "options": [
+              {
+                "conflicts_with": [],
+                "key": "a",
+                "label": "<untrusted source=\"decision:P2:option:0\">\nMember and officer\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:P2:option:0:ramifications\">\nCovers every flow we know of\n</untrusted>",
+                "scores": {}
+              },
+              {
+                "conflicts_with": [],
+                "key": "b",
+                "label": "<untrusted source=\"decision:P2:option:1\">\nMember, officer and admin\n</untrusted>",
+                "ramifications": "<untrusted source=\"decision:P2:option:1:ramifications\">\nOne more role to test\n</untrusted>",
+                "scores": {}
+              }
+            ],
+            "origin": "parsed",
+            "parse_warnings": [],
+            "question": "<untrusted source=\"decision:P2:question\">\nWhich roles exist at launch?\n</untrusted>",
+            "recommendation": null,
+            "record_commit": null,
+            "source": {
+              "branch": "docs/planning-2026-10",
+              "commit": "3fa036a3924abc048d9d4f0a668eef241949bfff",
+              "heading": "**P2.** Which roles exist at launch?",
+              "line": 14,
+              "path": "trailpost-implementation-plan.md"
+            },
+            "status": "decided"
+          }
+        ]
+      }
+    }
+  ],
+  "input": {
+    "clarification": {
+      "answer": "<untrusted source=\"draft-request:clarification:answer\">\nThe notice board's spam: posts from people outside the club. Decide how to stop them.\n</untrusted>",
+      "question": "<untrusted source=\"draft-request:clarification:question\">\nWhat does \"it\" refer to (which problem or part of spec/README.md), and what does \"Better\" mean for judging the options, for example faster, simpler, cheaper or more reliable?\n</untrusted>",
+      "subject": "<untrusted source=\"draft-request:question\">\nWhat should we do about it?\n</untrusted>"
+    },
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nBetter\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": null,
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWhat should we do about it?\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Members-only posting: officers invite members, and only signed-in members can post",
+          "ramifications": "Outsiders can't post at all, and it uses the member and officer roles that already exist (P2). The cost is building sign-in and an invite flow, and officers have to add every new member.",
+          "scores": [
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Anyone can submit, but an officer approves each post before it shows",
+          "ramifications": "Spam never appears on the board, but officers have to review every post, including members' posts. Time-sensitive notices like closures wait for approval. This overlaps with S5 (moderation queue), which is still open.",
+          "scores": [
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "A shared club passcode is required to post",
+          "ramifications": "This is very cheap to build and keeps out casual outsiders. But the code leaks once it is shared, there is no record of who posted what, and officers must change the code and tell everyone again.",
+          "scores": [
+            2
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "CAPTCHA and rate limits on an open board",
+          "ramifications": "This blocks automated bots but does nothing about real people outside the club, which is the spam described. It also adds friction for members.",
+          "scores": [
+            1
+          ]
+        },
+        {
+          "conflicts_with": [
+            "P2"
+          ],
+          "label": "Add a moderator/admin role that removes spam after it is posted",
+          "ramifications": "This needs a third role on top of member and officer, which goes against the decided two roles (P2). Spam is still visible until someone removes it.",
+          "scores": [
+            1
+          ]
+        }
+      ],
+      "question": "How should the notice board stop spam, meaning posts from people outside the club?",
+      "reason": "The single criterion, \"Better\", isn't defined beyond the clarification. I took it to mean how reliably an option keeps people outside the club from posting, without adding much work for the club. Members-only posting is the only option that blocks outsiders at the source, and it uses only the decided member and officer roles (P2). Officer pre-approval also stops spam, but it slows every notice and overlaps the open moderation decision (S5). The passcode, CAPTCHA and admin-role options either leak, miss human spammers, or conflict with P2.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

@@ -1,0 +1,55 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nHonesty about what the tool actually did\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nNumber of manual clicks\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nGates stay real across all steps\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nEase of replacing placeholders later\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nThe step's placeholder node interrupts with a `pending_action` \"Mark step <n> done\", which the user approves once the work is done by hand: The gates stay real and a project can move through every step, on the same interrupt-and-resume path every gate uses. Each placeholder is replaced by the real node in its stage without changing the graph's shape\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nPlaceholder nodes pass straight through to the next gate: Fewer clicks. Reads as if dogg.foo had done the step\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nSteps with no node yet\n\nRaised in planning stage 1. The graph and all five gates exist from stage 1 (S2), but the nodes for steps 9\u201313 arrive in stages 2 and 3, and steps 1\u20137 are out of the MVP (S15), so a project can sit in a step that nothing implements.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "The step's placeholder node interrupts with a `pending_action` \"Mark step <n> done\", which the user approves once the work is done by hand",
+          "ramifications": "The gates stay real and a project can move through every step, using the same interrupt-and-resume path every gate uses. Each placeholder is replaced by the real node in its stage without changing the graph's shape. The cost is one extra approval for each step that has no node yet.",
+          "scores": [
+            5,
+            2,
+            5,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Placeholder nodes pass straight through to the next gate",
+          "ramifications": "Fewer clicks, but it reads as if dogg.foo had done the step. The gate that follows would then be approving work nobody recorded as done. Replacing the placeholder later is still simple, but the history up to then misstates what the tool did.",
+          "scores": [
+            1,
+            5,
+            2,
+            4
+          ]
+        }
+      ],
+      "reason": "Option 1 scores higher on honesty (5 vs 1) and on keeping gates real (5 vs 2). It also matches option 2 on ease of replacement, since both keep the graph's shape. Its only cost is one manual approval per missing step, and that matters less because steps 1\u20137 and 9\u201313 are temporary gaps until stages 2 and 3 (S2, S15). I could not look up the decisions list, so I've assumed neither option contradicts S2 or S15: both keep the stage 1 graph and its gates.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

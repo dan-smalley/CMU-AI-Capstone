@@ -1,0 +1,55 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nCloses the review loop described in the check-in\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nCatches problems introduced by fixes\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nEffort and cost per review round\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nSimplicity and demo clarity\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nOne review pass; the loop is triage, the user and fixes until every thread is addressed: Simplest; a fix that introduces a new problem is not reviewed\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nThe reviewer stand-in also reviews each fix run's diff, and its new threads go through triage, up to `[review] max_rounds` rounds (default 2): Closes the loop check-in 5 describes; one more reviewer call per round\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nRe-review after fixes\n\nCheck-in 5 describes the review stage as a loop: reviewer, triage, the user's decisions, fixes, until every thread is addressed.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "One review pass; the loop is triage, the user and fixes until every thread is addressed",
+          "ramifications": "This is the simplest pipeline, with exactly one reviewer call per review. A fix that introduces a new problem is never reviewed, so the loop only re-runs triage and fixes on the original threads.",
+          "scores": [
+            2,
+            1,
+            5,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "The reviewer stand-in also reviews each fix run's diff, and its new threads go through triage, up to `[review] max_rounds` rounds (default 2)",
+          "ramifications": "This closes the reviewer \u2192 triage \u2192 user \u2192 fixes loop that check-in 5 describes, and it catches regressions that fixes introduce. Each round costs one more reviewer call and adds a config knob, and the demo has to show the extra round.",
+          "scores": [
+            5,
+            4,
+            3,
+            3
+          ]
+        }
+      ],
+      "reason": "Check-in 5 describes the review stage as a loop that runs until every thread is addressed. Only option 2 puts the reviewer back in that loop, so problems introduced by fixes get caught (it scores 5 and 4 on the first two criteria, against 2 and 1 for option 1). Its extra cost is capped by `max_rounds` (default 2), which keeps effort and demo complexity moderate. No docs or earlier decisions were available to check against (no lookup tools), so I'm assuming no decided item already rules out a reviewer call per round.",
+      "recommendation": 2
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

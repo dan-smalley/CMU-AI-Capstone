@@ -1,0 +1,69 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nTest and CI speed and reliability\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nRetrieval quality shown in evaluation runs\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nNetwork and download dependency in tests\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nFidelity to the earlier retrieval decision\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nHybrid when the model is cached, else BM25 alone: Tests and CI run BM25 only; `dogg serve` and the eval runs use both halves. A run without the model says so once, in a guardrail span and in `config check`. Tests exercise the merge with a stub embedder, not the real model\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nAlways hybrid: CI caches the model between runs. 80 MB in CI and a network dependency in the test suite\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nBM25 alone now: Takes cut item 4 early (S11 reopened). Loses the vector half for the report\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nRetrieval's vector half in tests and CI\n\nRaised in planning stage 2. Chroma's default embedding model (S11) downloads about 80 MB the first time it runs, and a prebuilt index still needs that model to embed each query.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Hybrid when the model is cached, else BM25 alone",
+          "ramifications": "Tests and CI run BM25 only. `dogg serve` and the eval runs use both halves. When the model is missing, the run says so once, in a guardrail span and in `config check`. The merge logic is tested with a stub embedder, so the real embedding model never runs in CI and a bug specific to it could get through. Results can also differ between a machine that has the model and one that doesn't.",
+          "scores": [
+            5,
+            5,
+            5,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Always hybrid",
+          "ramifications": "CI caches the roughly 80 MB model between runs, so tests use the same retrieval path as production. The cost is a large download whenever the cache is cold, slower and less reliable CI, and a test suite that depends on the network.",
+          "scores": [
+            2,
+            5,
+            1,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [
+            "S11"
+          ],
+          "label": "BM25 alone now",
+          "ramifications": "Takes cut item 4 early and reopens S11. This removes the model download and the network dependency everywhere. The report loses the vector half, so the evaluation runs can't show any gain from hybrid retrieval.",
+          "scores": [
+            5,
+            2,
+            5,
+            1
+          ]
+        }
+      ],
+      "reason": "Option 1 keeps tests and CI free of the 80 MB download and the network dependency. The eval runs still use full hybrid retrieval, so the quality results S11 was chosen for remain visible. It departs from S11 only in tests, where the merge is covered by a stub embedder. Option 2 makes CI depend on a cached download, and Option 3 gives up the vector half and reopens S11. I had no search tools in this run, so I took S11 to be the decided retrieval choice (hybrid with Chroma's default embedder) based on how the question and options describe it.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

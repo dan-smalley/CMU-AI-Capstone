@@ -1,0 +1,55 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nRisk of loops or runaway agent calls\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nEffort to build and test\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nUser control over the final outcome\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nOverlap with later features\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nThe row waits for the user's own edit: The proposal is dropped and the thread stays unaddressed. The row shows the finding with an empty edit form; no agent runs again on its own. It cannot loop\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nTriage again with the user's note: The next triage pass reruns the agent with the rejection note appended. Asking the agent again overlaps with discussions (stage 4)\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWhat \"reject\" does on a triage row\n\nRaised in planning stage 2. \u00a74.4 has `accept | edit | reject` for a triage row but does not say what follows a reject.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "The row waits for the user's own edit",
+          "ramifications": "The rejected proposal is dropped, the thread stays unaddressed, and the row shows the finding with an empty edit form. No agent runs again on its own, so it cannot loop. The cost is that the user has to write the fix by hand or leave the thread open.",
+          "scores": [
+            5,
+            4,
+            5,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Triage again with the user's note",
+          "ramifications": "On the next triage pass, the agent runs again with the rejection note added to its input. Repeated rejections can keep starting new agent calls, so this needs a retry cap and tests for state across passes. It also duplicates the ask-the-agent-again flow planned for discussions in stage 4.",
+          "scores": [
+            2,
+            2,
+            3,
+            2
+          ]
+        }
+      ],
+      "reason": "Waiting for the user's edit scores higher on every criterion. It removes the risk of loops (5 vs 2), it is the simpler state to build and test (4 vs 2), and the user writes the final fix. Rerunning the agent with a note is the job the stage 4 discussions feature is planned to do, so building it now into triage would duplicate that work (5 vs 2). Assumptions: a higher score on the overlap criterion means less overlap. No decision-lookup tools were available, so conflicts with decided items were not checked.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

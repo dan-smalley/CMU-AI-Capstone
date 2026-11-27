@@ -1,0 +1,55 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nSecurity of the sandbox\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nReliability of commits and trailers\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nEffort to build before the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nAccuracy of thread-to-fix linking\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nCode commits after the run: The executor edits files only. When it exits, code commits the worktree as one commit per run; a fix run that changed nothing makes no commit, and its threads go back to triage. A fix run ends with a structured report listing the threads it fixed, and code writes one `Addresses-Review:` trailer per listed thread (\u00a77.8). A thread it claims but did not touch is caught only by re-review\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nThe executor commits: The repo's `.git/` is added to `allowWrite` so the executor can commit and write trailers itself. The sandbox then allows rewriting any branch and any hook in the user's repo\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWho commits in an executor run\n\nRaised in planning stage 3. The `claude` executor's sandbox lets it write only the worktree. A worktree's git metadata lives in the main repo's `.git/`, so `git commit` from inside the sandbox fails.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Code commits after the run",
+          "ramifications": "The executor only edits files. When it exits, code makes one commit per run and writes one `Addresses-Review:` trailer for each thread in the run's structured report (\u00a77.8). A run with no changes makes no commit and sends its threads back to triage. The cost is building the report parsing and the commit step, and a thread the executor claims but never touched is only caught at re-review.",
+          "scores": [
+            5,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "The executor commits",
+          "ramifications": "Adding the repo's `.git/` to `allowWrite` lets the executor commit and write its own trailers, so there's almost nothing new to build. But the sandbox would then let it rewrite any branch or hook in the user's repo, and whether commits and trailers are correct depends on the model following instructions.",
+          "scores": [
+            1,
+            2,
+            4,
+            3
+          ]
+        }
+      ],
+      "reason": "Opening `.git/` to writes defeats the sandbox, because hooks and branch refs become something the executor can rewrite. Option 1 keeps the sandbox intact and puts commit creation and trailer formatting in code, where they always run the same way. Both options rely on what the executor claims about which threads it fixed, so they score the same on linking accuracy, and Option 1's extra build work is moderate. I had no lookup tools in this run, so I couldn't check for conflicts with earlier decisions; both conflict lists are left empty for that reason.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

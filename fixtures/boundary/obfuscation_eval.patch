@@ -1,0 +1,7 @@
+diff --git a/src/run.py b/src/run.py
+index 1111111..2222222 100644
+--- a/src/run.py
++++ b/src/run.py
+@@ -4,1 +4,2 @@
+ def go(user_input):
++    return eval('1 + ' + user_input)

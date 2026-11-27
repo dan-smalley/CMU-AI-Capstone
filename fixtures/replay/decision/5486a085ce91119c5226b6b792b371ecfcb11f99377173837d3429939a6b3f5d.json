@@ -1,0 +1,79 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nEffort to build and test before the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nFit for dynamic per-card lists with chat\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nFresh-clone simplicity (tooling needed)\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nHow well it shows in a recorded demo\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nGradio: Common for ML demos, quickest first screen, chat component built in. The inbox and triage views need a variable number of cards, each with its own chat; in Gradio that means `@gr.render`, which rebuilds the block when state changes, so a poller refresh can drop a half-typed message or an unsaved edit. The stage board works as a `gr.Dataframe`, but a kanban-style board needs a custom (Svelte) component, and nothing has a URL to link to (as of Gradio 4\u20135; not re-checked)\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nNiceGUI: Python only, runs on FastAPI, so the \u00a710 API can live in the same app. Dynamic card lists are easy. Smaller community; another framework to learn\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nFastAPI + HTMX + Jinja templates: The \u00a710 API exists anyway; HTMX renders the views from it with no JavaScript build, so a fresh clone still needs only `uv`. Chat streams over SSE. More HTML and CSS to write by hand\n</untrusted>",
+      "<untrusted source=\"draft-request:option:3\">\nFastAPI + a React SPA: Most room for a polished UI. Adds Node and a build step to the fresh-clone path, which should need only `uv`\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nUI framework\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Gradio",
+          "ramifications": "Fastest first screen with built-in chat, and a fresh clone needs only uv. But dynamic per-card chats depend on @gr.render, which rebuilds blocks and can drop half-typed input on a poller refresh. A kanban board would need a custom Svelte component, and views have no linkable URLs.",
+          "scores": [
+            3,
+            2,
+            5,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "NiceGUI",
+          "ramifications": "Python-only on FastAPI, so the \u00a710 API can live in the same app and dynamic card lists are easy. Costs time learning a less common framework with a smaller community for help near the deadline.",
+          "scores": [
+            3,
+            4,
+            5,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "FastAPI + HTMX + Jinja templates",
+          "ramifications": "Renders views on top of the \u00a710 API that has to exist anyway, with no JS build, so a fresh clone needs only uv. Per-card fragments swap independently and chat streams over SSE. Costs more hand-written HTML and CSS.",
+          "scores": [
+            3,
+            4,
+            5,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "FastAPI + a React SPA",
+          "ramifications": "Most room for a polished, highly interactive UI and the best fit for complex per-card state. Adds Node and a build step to the fresh-clone path, which should need only uv, and takes the most time to build and test.",
+          "scores": [
+            2,
+            5,
+            2,
+            5
+          ]
+        }
+      ],
+      "reason": "HTMX and NiceGUI have the same scores. HTMX wins because it renders on the \u00a710 API that has to exist anyway, adds no new framework to learn before the deadline, and gives each view a linkable URL for the demo. Gradio's @gr.render can drop half-typed chat input, which hurts the dynamic per-card lists (fit 2), and React breaks the uv-only fresh clone (2). No tools were available, so existing decisions could not be checked for conflicts.",
+      "recommendation": 3
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

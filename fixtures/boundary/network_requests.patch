@@ -1,0 +1,8 @@
+diff --git a/src/app.py b/src/app.py
+index 1111111..2222222 100644
+--- a/src/app.py
++++ b/src/app.py
+@@ -20,1 +20,3 @@
+ def fetch_status(url):
++    resp = requests.get(url, timeout=5)
++    return resp.status_code

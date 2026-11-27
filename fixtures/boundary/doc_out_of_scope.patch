@@ -1,0 +1,12 @@
+diff --git a/docs/design/design.md b/docs/design/design.md
+new file mode 100644
+--- /dev/null
++++ b/docs/design/design.md
+@@ -0,0 +1 @@
++# Design
+diff --git a/src/app.py b/src/app.py
+new file mode 100644
+--- /dev/null
++++ b/src/app.py
+@@ -0,0 +1 @@
++x = 1

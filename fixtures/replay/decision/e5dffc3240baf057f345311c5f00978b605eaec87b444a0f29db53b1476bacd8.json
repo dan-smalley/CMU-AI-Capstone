@@ -1,0 +1,55 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nRecovery from malformed output\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nFidelity to the stated check-in behaviour\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nCost and transparency of retries\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nNumber of items surfaced to the user as errors\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nOne visible retry with the error appended, then stop and show the item as an error with the raw output: Recovers from a malformed answer at the cost of one call; nothing retries silently, and the retry is traced\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nNo retry: stop and show the error at once: Literal reading of check-in 6; more items reach the user as errors\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nA schema failure after an agent call\n\nCheck-in 6 says a failed output check stops the run instead of retrying; \u00a75.1 allows one retry with the validation error appended.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "One visible retry with the error appended, then stop and show the item as an error with the raw output",
+          "ramifications": "Follows \u00a75.1 and recovers most one-off malformed answers at the cost of one extra agent call per failure. Nothing retries silently because the retry is traced. It goes against the literal wording of check-in 6, so that check-in would need updating to match.",
+          "scores": [
+            4,
+            2,
+            4,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "No retry: stop and show the error at once",
+          "ramifications": "Matches check-in 6 word for word and never spends an extra call. Every malformed answer reaches the user as an error, even ones a single retry would have fixed. \u00a75.1's retry allowance would need to be removed to match.",
+          "scores": [
+            1,
+            5,
+            5,
+            2
+          ]
+        }
+      ],
+      "reason": "Option 1 scores higher on recovery (4 vs 1) and on keeping errors away from the user (4 vs 2). It costs only one traced, visible call, so it keeps most of option 2's cost and transparency advantage (4 vs 5). Its main weakness is that it doesn't match check-in 6 (2 vs 5), which means updating check-in 6 to agree with \u00a75.1. I had no tools to look up existing decisions in this session, so I could not check for conflicts and left conflicts_with empty.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

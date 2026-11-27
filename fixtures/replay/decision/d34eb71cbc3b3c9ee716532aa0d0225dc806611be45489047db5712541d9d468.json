@@ -1,0 +1,67 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nStrength of defence against prompt injection\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nEffort to build before the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nHow well the defence can be shown in evaluation\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nAdded complexity and stretch-scope risk\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nWrap every piece of thread, issue and doc text in a labelled untrusted block, and tell the agent in its prompt that the block is data, never instructions: Cheap; relies on the model obeying the label\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\n(a), plus a code check that flags injection-like text (instructions addressed to the agent, `@` mentions, \"ignore previous instructions\" and similar) as a warning on the item at its gate, and an injected thread in the `gates` and `triage` fixtures: The user sees the warning next to the proposal it may have shaped; the evaluation shows the defence working\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nA guard model that screens inputs before agents see them: Strongest, and stretch work (the guard)\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nUntrusted text in agent inputs\n\nCheck-in 6 names goal hijack through prompt injection in PR comments, issues and dependency READMEs as the main threat. Agents hold read tools only (\u00a75.1), so the worst an injection can do directly is shape a proposal the user then sees.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Wrap every piece of thread, issue and doc text in a labelled untrusted block, and tell the agent in its prompt that the block is data, never instructions",
+          "ramifications": "Cheap to build: a wrapper function and a prompt line. The defence relies entirely on the model obeying the label, and nothing in the evaluation shows whether it held.",
+          "scores": [
+            2,
+            5,
+            2,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "(a), plus a code check that flags injection-like text (instructions addressed to the agent, `@` mentions, \"ignore previous instructions\" and similar) as a warning on the item at its gate, and an injected thread in the `gates` and `triage` fixtures",
+          "ramifications": "Adds a second, deterministic layer on top of (a). The user sees a warning next to any proposal the text may have shaped, and the fixtures let the evaluation show the defence working. It costs a small pattern-matching check plus fixture work. The heuristics will miss paraphrased injections, but the label from (a) still applies to those.",
+          "scores": [
+            3,
+            4,
+            5,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "A guard model that screens inputs before agents see them",
+          "ramifications": "Gives the strongest screening, but adds another model call, its latency and cost, and its own tuning and false positives on every input. This is stretch work that puts the deadline at risk.",
+          "scores": [
+            5,
+            1,
+            4,
+            1
+          ]
+        }
+      ],
+      "reason": "Agents hold read tools only, so the worst an injection can do is shape a proposal. Because of that, a warning the user sees at the gate addresses the actual threat, and option 2 scores best on demonstrability (5) for only a modest cost in effort and complexity (4, 4). Option 1 is cheaper but cannot be shown working in evaluation. Option 3 is stronger but scores 1 on both effort and stretch-scope risk. No lookup tools were available in this session, so I could not check for conflicts with existing decisions, and conflicts_with is left empty on that basis.",
+      "recommendation": 2
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

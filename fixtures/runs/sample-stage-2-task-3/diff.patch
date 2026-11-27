@@ -1,0 +1,158 @@
+diff --git a/tests/test_send.py b/tests/test_send.py
+new file mode 100644
+index 0000000..319a3db
+--- /dev/null
++++ b/tests/test_send.py
+@@ -0,0 +1,108 @@
++import io
++import json
++import urllib.error
++from datetime import datetime, timedelta, timezone
++
++import pytest
++
++from trailpost import send
++from trailpost.digest import build_digest
++from trailpost.send import send_digest
++
++RELAY = "https://relay.example/peak-pals"
++NOW = datetime(2026, 11, 18, 12, 30, tzinfo=timezone(timedelta(hours=1)))
++NOTICES = [
++    {"kind": "closure", "title": "Bridge repairs", "posted_at": "2026-11-17"},
++    {"kind": "meet-up", "title": "Sunday ridge walk", "posted_at": "2026-11-18"},
++]
++
++
++class FakeResponse:
++    def __init__(self, status):
++        self.status = status
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        return False
++
++
++class StubRelay:
++    """Stands in for ``urllib.request.urlopen`` and records each request."""
++
++    def __init__(self, status=200, error=None):
++        self.status = status
++        self.error = error
++        self.requests = []
++        self.timeouts = []
++
++    def __call__(self, request, timeout=None):
++        self.requests.append(request)
++        self.timeouts.append(timeout)
++        if self.error is not None:
++            raise self.error
++        if self.status >= 400:
++            raise urllib.error.HTTPError(
++                request.full_url, self.status, "error", {}, io.BytesIO(b"")
++            )
++        return FakeResponse(self.status)
++
++
++@pytest.fixture
++def relay(monkeypatch):
++    stub = StubRelay()
++    monkeypatch.setattr(send.urllib.request, "urlopen", stub)
++    return stub
++
++
++def test_posts_digest_as_json_to_relay(relay):
++    assert send_digest("Peak Pals", NOTICES, RELAY, NOW) is True
++
++    assert len(relay.requests) == 1
++    request = relay.requests[0]
++    assert request.full_url == RELAY
++    assert request.get_method() == "POST"
++    assert request.get_header("Content-type") == "application/json"
++    assert relay.timeouts[0] is not None
++    assert json.loads(request.data.decode("utf-8")) == {
++        "club": "Peak Pals",
++        "body": build_digest("Peak Pals", NOTICES),
++        "send_at": "2026-11-23T07:00:00+01:00",
++    }
++
++
++def test_empty_notices_still_sends_digest(relay):
++    assert send_digest("Peak Pals", [], RELAY, NOW) is True
++    body = json.loads(relay.requests[0].data)["body"]
++    assert "No new notices this week." in body
++
++
++def test_send_at_is_next_send_for_naive_now(relay):
++    send_digest("Peak Pals", NOTICES, RELAY, datetime(2026, 11, 23, 7, 0))
++    assert json.loads(relay.requests[0].data)["send_at"] == "2026-11-30T07:00:00"
++
++
++@pytest.mark.parametrize("status", [200, 201, 202, 204, 299])
++def test_2xx_is_success(relay, status):
++    relay.status = status
++    assert send_digest("Peak Pals", NOTICES, RELAY, NOW) is True
++
++
++@pytest.mark.parametrize("status", [100, 304, 400, 404, 500, 503])
++def test_non_2xx_is_failure(relay, status):
++    relay.status = status
++    assert send_digest("Peak Pals", NOTICES, RELAY, NOW) is False
++
++
++@pytest.mark.parametrize(
++    "error",
++    [
++        urllib.error.URLError("connection refused"),
++        TimeoutError("timed out"),
++        ConnectionResetError("reset"),
++    ],
++)
++def test_unreachable_relay_is_failure(relay, error):
++    relay.error = error
++    assert send_digest("Peak Pals", NOTICES, RELAY, NOW) is False
+diff --git a/trailpost/send.py b/trailpost/send.py
+new file mode 100644
+index 0000000..5ba91cf
+--- /dev/null
++++ b/trailpost/send.py
+@@ -0,0 +1,38 @@
++"""Send a club's weekly digest to its mail relay."""
++
++import json
++import urllib.error
++import urllib.request
++from datetime import datetime
++
++from trailpost.digest import build_digest
++from trailpost.schedule import next_send
++
++TIMEOUT_SECONDS = 10
++
++
++def send_digest(club: str, notices: list[dict], relay_url: str, now: datetime) -> bool:
++    """Post ``club``'s digest to the mail relay at ``relay_url``.
++
++    The request body is JSON with ``club``, ``body`` (from ``build_digest``)
++    and ``send_at`` (``next_send(now)`` as an ISO 8601 string). Returns True
++    if the relay answered with a 2xx status, and False if it answered with
++    any other status or could not be reached.
++    """
++    payload = {
++        "club": club,
++        "body": build_digest(club, notices),
++        "send_at": next_send(now).isoformat(),
++    }
++    request = urllib.request.Request(
++        relay_url,
++        data=json.dumps(payload).encode("utf-8"),
++        headers={"Content-Type": "application/json"},
++        method="POST",
++    )
++    try:
++        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
++            return 200 <= response.status < 300
++    except (urllib.error.URLError, TimeoutError, ConnectionError):
++        # HTTPError (a non-2xx answer) is a URLError; the rest mean no answer.
++        return False

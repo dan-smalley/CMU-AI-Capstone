@@ -1,0 +1,313 @@
+{
+  "suite": "decisions-draft",
+  "backend": "haiku",
+  "passed": true,
+  "metrics": {
+    "decisions": 32,
+    "scored": 31,
+    "write_ins": 1,
+    "agreement": 0.8709677419354839,
+    "agreement_where_user_overrode_the_spec": 0.6,
+    "user_overrode_the_spec": 5,
+    "agrees_with_spec_recommendation": 0.8125,
+    "format_conformance": 1.0,
+    "seconds_mean": 9.28802970182005,
+    "llm_calls": 32,
+    "models": "claude-haiku-5-5",
+    "tokens_in": 211507,
+    "tokens_cache_read": 53280,
+    "tokens_out": 45601,
+    "cost_usd_at_api_rates": 0.0431,
+    "cost_usd_cli_reported": 0.055
+  },
+  "cases": [
+    {
+      "id": "S1",
+      "chosen": "b",
+      "spec_recommended": "c",
+      "got": "b",
+      "agree": true,
+      "error": "",
+      "seconds": 10.0
+    },
+    {
+      "id": "S2",
+      "chosen": "c",
+      "spec_recommended": "c",
+      "got": "c",
+      "agree": true,
+      "error": "",
+      "seconds": 10.5
+    },
+    {
+      "id": "S3",
+      "chosen": "b",
+      "spec_recommended": "b",
+      "got": "b",
+      "agree": true,
+      "error": "",
+      "seconds": 13.3
+    },
+    {
+      "id": "S4",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 9.6
+    },
+    {
+      "id": "S5",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 8.3
+    },
+    {
+      "id": "S6",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 10.0
+    },
+    {
+      "id": "S7",
+      "chosen": "c",
+      "spec_recommended": "c",
+      "got": "c",
+      "agree": true,
+      "error": "",
+      "seconds": 7.9
+    },
+    {
+      "id": "S8",
+      "chosen": "c",
+      "spec_recommended": "c",
+      "got": "a",
+      "agree": false,
+      "error": "",
+      "seconds": 8.3
+    },
+    {
+      "id": "S9",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 8.3
+    },
+    {
+      "id": "S10",
+      "chosen": "b",
+      "spec_recommended": "b",
+      "got": "b",
+      "agree": true,
+      "error": "",
+      "seconds": 7.8
+    },
+    {
+      "id": "S11",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 10.2
+    },
+    {
+      "id": "S12",
+      "chosen": "b",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": false,
+      "error": "",
+      "seconds": 6.0
+    },
+    {
+      "id": "S13",
+      "chosen": "c",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": false,
+      "error": "",
+      "seconds": 9.8
+    },
+    {
+      "id": "S14",
+      "chosen": "b",
+      "spec_recommended": "b",
+      "got": "b",
+      "agree": true,
+      "error": "",
+      "seconds": 6.9
+    },
+    {
+      "id": "S15",
+      "chosen": "c",
+      "spec_recommended": "b",
+      "got": "c",
+      "agree": true,
+      "error": "",
+      "seconds": 16.4
+    },
+    {
+      "id": "S16",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 9.2
+    },
+    {
+      "id": "S17",
+      "chosen": "b",
+      "spec_recommended": "b",
+      "got": "b",
+      "agree": true,
+      "error": "",
+      "seconds": 8.8
+    },
+    {
+      "id": "S18",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 8.5
+    },
+    {
+      "id": "S19",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 9.3
+    },
+    {
+      "id": "S20",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 11.9
+    },
+    {
+      "id": "S21",
+      "chosen": "b",
+      "spec_recommended": "a",
+      "got": "b",
+      "agree": true,
+      "error": "",
+      "seconds": 7.6
+    },
+    {
+      "id": "S22",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 8.8
+    },
+    {
+      "id": "S23",
+      "chosen": "write-in",
+      "spec_recommended": "a",
+      "got": "b",
+      "agree": "write-in",
+      "error": "",
+      "seconds": 7.6
+    },
+    {
+      "id": "S24",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 8.5
+    },
+    {
+      "id": "S25",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 10.4
+    },
+    {
+      "id": "S26",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 6.2
+    },
+    {
+      "id": "S27",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 8.8
+    },
+    {
+      "id": "S28",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 12.0
+    },
+    {
+      "id": "S29",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 5.8
+    },
+    {
+      "id": "S30",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 12.9
+    },
+    {
+      "id": "S31",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "a",
+      "agree": true,
+      "error": "",
+      "seconds": 5.4
+    },
+    {
+      "id": "S32",
+      "chosen": "a",
+      "spec_recommended": "a",
+      "got": "b",
+      "agree": false,
+      "error": "",
+      "seconds": 12.3
+    }
+  ]
+}

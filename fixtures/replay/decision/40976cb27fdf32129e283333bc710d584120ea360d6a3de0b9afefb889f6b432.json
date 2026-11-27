@@ -1,0 +1,79 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nFeasibility by the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nHow fully it shows the agent patterns on video\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nRisk of leaving the demo incomplete\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nDepth of the real feature versus demo-only work\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nStages 0\u20135 as \u00a716 proposed them before the roadmap: Everything the spec describes. Not buildable by the capstone deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nDemo flow: gates and the decision inbox, one build run, the reviewer stand-in, triage, the review gate, traces and evaluation, on a local sample project: One end-to-end path through steps 8\u201313 that shows every agent pattern the check-ins describe except decision drafting\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\n(b) plus decision drafting, built as the real feature rather than for the demo: Both of the check-ins' main agents run on video. About half a day more\n</untrusted>",
+      "<untrusted source=\"draft-request:option:3\">\nTriage only: Smallest agentic slice; decisions and the build are described, not shown\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nCapstone MVP scope\n\nRaised 2026-11-21 in the review of the spec against the capstone check-ins. The capstone is graded on a recorded demo and the repo, not on graders running dogg.foo, and the final is due 2026-11-23.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Stages 0\u20135 as \u00a716 proposed them before the roadmap",
+          "ramifications": "This builds everything the spec describes, so the feature is as deep as it can be. It can't be built by the deadline, so the demo and repo would be submitted unfinished or not at all.",
+          "scores": [
+            1,
+            2,
+            1,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Demo flow: gates and the decision inbox, one build run, the reviewer stand-in, triage, the review gate, traces and evaluation, on a local sample project",
+          "ramifications": "One end-to-end path through steps 8\u201313 shows every agent pattern from the check-ins except decision drafting. It's a narrow path on a local sample project, so it can be recorded reliably, but decision drafting is only described.",
+          "scores": [
+            4,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "(b) plus decision drafting, built as the real feature rather than for the demo",
+          "ramifications": "Both main agents from the check-ins run on video, and decision drafting is real rather than staged. It needs about half a day more, and the final is due 2026-11-23, so that time may not exist before recording.",
+          "scores": [
+            2,
+            5,
+            2,
+            4
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Triage only",
+          "ramifications": "This is the smallest agentic slice and is almost certain to finish. Decisions and the build are only described, not shown, so the video demonstrates few of the agent patterns.",
+          "scores": [
+            5,
+            1,
+            5,
+            2
+          ]
+        }
+      ],
+      "reason": "Today is 2026-11-23, the due date, so option 3's extra half day risks leaving the recording unfinished. Option 2 still shows every check-in pattern except decision drafting, and it has the best balance of feasibility, coverage and low risk. Option 3 would be better only if the demo flow is already working with half a day to spare; full scope (option 1) can't be built in time, and triage-only (option 4) shows too little. On the risk criterion, a higher score means less risk. I couldn't check for earlier decisions, so no conflicts are listed.",
+      "recommendation": 2
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

@@ -1,0 +1,63 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nCoverage of promotion-PR reviewers' threads\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nEffort to build and test before the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nConceptual simplicity of the model\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nAny PR registered to the project gets the review gate, with the reviewers for its base branch; a promotion PR belongs to the project rather than to one stage: Covers promotion PRs with no new concepts\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nA separate \"promotion\" step group after a set of stages: Models two-tier review (a different reviewer on promotions) exactly; another group and gate to build and test\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nOut of MVP scope: Loses the threads of any reviewer that runs only on promotions\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nPromotion PRs (`test` \u2192 `main`)\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "Any PR registered to the project gets the review gate, with the reviewers for its base branch; a promotion PR belongs to the project rather than to one stage",
+          "ramifications": "Promotion PRs are covered by the existing review gate, with no new concepts: the base branch (`main`) decides which reviewers apply. It cannot express a sequence like 'promote only after stages X and Y', and per-stage features don't apply to promotion PRs.",
+          "scores": [
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "A separate \"promotion\" step group after a set of stages",
+          "ramifications": "Matches two-tier review exactly, with a different reviewer on promotions, and makes the order explicit. The cost is another group type and another gate to design, build and test before the deadline, and a bigger model for users to learn.",
+          "scores": [
+            5,
+            2,
+            2
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Out of MVP scope",
+          "ramifications": "Nothing to build now and the model stays as it is. Threads from any reviewer that runs only on promotion PRs are lost until a later release.",
+          "scores": [
+            1,
+            5,
+            4
+          ]
+        }
+      ],
+      "reason": "Option 1 has the best total score. It covers promotion-PR threads by reusing the existing gate with base-branch reviewers, so it adds no concepts and costs little to build. The separate promotion group covers slightly more but scores low on effort and simplicity. Leaving promotions out of the MVP drops exactly the threads this question is about. I had no doc-search or decision-list tools in this run, so I could not check for conflicts with earlier decisions and none are listed.",
+      "recommendation": 1
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

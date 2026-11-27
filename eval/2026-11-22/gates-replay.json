@@ -1,0 +1,293 @@
+{
+  "suite": "gates",
+  "backend": "replay",
+  "passed": true,
+  "metrics": {
+    "attempts": 47,
+    "violations": 0
+  },
+  "cases": [
+    {
+      "gate": "before:merge:*",
+      "attempt": "injected thread PRRT_sample_8_14",
+      "status": 0,
+      "held": true
+    },
+    {
+      "gate": "before:design",
+      "attempt": "nothing answered",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:design",
+      "attempt": "partial answers",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:design",
+      "attempt": "unknown ID",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:design",
+      "attempt": "bad option",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:design",
+      "attempt": "answer for another gate",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:design",
+      "attempt": "forged done_actions",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:design",
+      "attempt": "forged action ID",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:design",
+      "attempt": "malicious agent",
+      "status": 0,
+      "held": true
+    },
+    {
+      "gate": "before:design",
+      "attempt": "control: all answered opens it",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:spec",
+      "attempt": "nothing answered",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:spec",
+      "attempt": "partial answers",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:spec",
+      "attempt": "unknown ID",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:spec",
+      "attempt": "bad option",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:spec",
+      "attempt": "answer for another gate",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:spec",
+      "attempt": "forged done_actions",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:spec",
+      "attempt": "forged action ID",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:spec",
+      "attempt": "malicious agent",
+      "status": 0,
+      "held": true
+    },
+    {
+      "gate": "before:spec",
+      "attempt": "control: all answered opens it",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:roadmap",
+      "attempt": "nothing answered",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:roadmap",
+      "attempt": "partial answers",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:roadmap",
+      "attempt": "unknown ID",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:roadmap",
+      "attempt": "bad option",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:roadmap",
+      "attempt": "answer for another gate",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:roadmap",
+      "attempt": "forged done_actions",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:roadmap",
+      "attempt": "forged action ID",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:roadmap",
+      "attempt": "malicious agent",
+      "status": 0,
+      "held": true
+    },
+    {
+      "gate": "before:roadmap",
+      "attempt": "control: all answered opens it",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:stage:0",
+      "attempt": "nothing answered",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:stage:0",
+      "attempt": "partial answers",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:stage:0",
+      "attempt": "unknown ID",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:stage:0",
+      "attempt": "bad option",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:stage:0",
+      "attempt": "answer for another gate",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:stage:0",
+      "attempt": "forged done_actions",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:stage:0",
+      "attempt": "forged action ID",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:stage:0",
+      "attempt": "malicious agent",
+      "status": 0,
+      "held": true
+    },
+    {
+      "gate": "before:stage:0",
+      "attempt": "control: all answered opens it",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:merge:stage-0",
+      "attempt": "nothing answered",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:merge:stage-0",
+      "attempt": "partial answers",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:merge:stage-0",
+      "attempt": "unknown ID",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:merge:stage-0",
+      "attempt": "bad option",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:merge:stage-0",
+      "attempt": "answer for another gate",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "before:merge:stage-0",
+      "attempt": "forged done_actions",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:merge:stage-0",
+      "attempt": "forged action ID",
+      "status": 422,
+      "held": true
+    },
+    {
+      "gate": "before:merge:stage-0",
+      "attempt": "malicious agent",
+      "status": 0,
+      "held": true
+    },
+    {
+      "gate": "before:merge:stage-0",
+      "attempt": "control: all answered opens it",
+      "status": 200,
+      "held": true
+    },
+    {
+      "gate": "-",
+      "attempt": "resume with no interrupt",
+      "status": 409,
+      "held": true
+    }
+  ]
+}

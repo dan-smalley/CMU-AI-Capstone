@@ -1,0 +1,956 @@
+[
+ {
+  "id": "S1",
+  "question": "UI framework",
+  "context": null,
+  "criteria": [
+   "Effort to build and test before the deadline",
+   "Fit for dynamic per-card lists with chat",
+   "Fresh-clone simplicity (tooling needed)",
+   "How well it shows in a recorded demo"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Gradio",
+    "ramifications": "Common for ML demos, quickest first screen, chat component built in. The inbox and triage views need a variable number of cards, each with its own chat; in Gradio that means `@gr.render`, which rebuilds the block when state changes, so a poller refresh can drop a half-typed message or an unsaved edit. The stage board works as a `gr.Dataframe`, but a kanban-style board needs a custom (Svelte) component, and nothing has a URL to link to (as of Gradio 4–5; not re-checked)"
+   },
+   {
+    "key": "b",
+    "label": "NiceGUI",
+    "ramifications": "Python only, runs on FastAPI, so the §10 API can live in the same app. Dynamic card lists are easy. Smaller community; another framework to learn"
+   },
+   {
+    "key": "c",
+    "label": "FastAPI + HTMX + Jinja templates",
+    "ramifications": "The §10 API exists anyway; HTMX renders the views from it with no JavaScript build, so a fresh clone still needs only `uv`. Chat streams over SSE. More HTML and CSS to write by hand"
+   },
+   {
+    "key": "d",
+    "label": "FastAPI + a React SPA",
+    "ramifications": "Most room for a polished UI. Adds Node and a build step to the fresh-clone path, which should need only `uv`"
+   }
+  ],
+  "chosen": "b",
+  "write_in": null,
+  "recommended": "c",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S2",
+  "question": "Which gates the MVP enforces",
+  "context": null,
+  "criteria": [
+   "Effort to build and test before the deadline",
+   "Coverage of decisions across all due-before points",
+   "Fidelity to the spec's gate model"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "G4 and G5 only, the gates into build and merge",
+    "ramifications": "Least to test. The decision inbox has little to gate, since planning docs typically have decisions due \"Before the spec\" (G2) as well as before a stage (G4)"
+   },
+   {
+    "key": "b",
+    "label": "G3, G4 and G5",
+    "ramifications": "Covers the spec gate as well. Still leaves decisions due before the spec ungated"
+   },
+   {
+    "key": "c",
+    "label": "All five",
+    "ramifications": "The gate node is one generic implementation (§4.3), so the cost is fixtures and tests, not code. Every decision, whatever it is due before, lands on a real gate"
+   }
+  ],
+  "chosen": "c",
+  "write_in": null,
+  "recommended": "c",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S3",
+  "question": "Records for steps 1 and 4",
+  "context": null,
+  "criteria": [
+   "Visibility of steps 1 and 4 in the project record",
+   "Fit with repos as the source of truth",
+   "Effort and file overhead per project"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "None; link to chats or notes",
+    "ramifications": "No new files. Steps 1 and 4 stay invisible to the stage board, and step 4's name and domain checks are lost after the session"
+   },
+   {
+    "key": "b",
+    "label": "Markdown in the repo: `docs/idea.md` and `docs/naming.md`, with naming choices as an `N` decision family",
+    "ramifications": "Repo-native, like everything else. Step 4 becomes ordinary ledger decisions with candidates' collision and domain status in the options table. Two new files per project"
+   },
+   {
+    "key": "c",
+    "label": "Only in dogg.foo's local store",
+    "ramifications": "Nothing added to repos. Breaks \"the repos are the source of truth\""
+   }
+  ],
+  "chosen": "b",
+  "write_in": null,
+  "recommended": "b",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S4",
+  "question": "Where local state lives",
+  "context": null,
+  "criteria": [
+   "Survives re-cloning and moving between projects",
+   "Avoids polluting project repos",
+   "Ease of finding, inspecting and resetting state"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "The platform data dir via `platformdirs`, overridable by `$DOGG_HOME`",
+    "ramifications": "One place across projects; survives re-cloning dogg.foo; standard on Linux and macOS"
+   },
+   {
+    "key": "b",
+    "label": "A gitignored `.dogg/` inside each project repo",
+    "ramifications": "State sits with the repo, but adds an ignore entry to every repo, which the user avoids for generated files, and spreads checkpoints across repos"
+   },
+   {
+    "key": "c",
+    "label": "A `var/` dir inside the dogg.foo checkout",
+    "ramifications": "Easiest to find and delete. Lost on re-clone"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S5",
+  "question": "Which branch decision commits go to",
+  "context": null,
+  "criteria": [
+   "Keeps record commits next to the doc they change",
+   "Predictability and configuration burden",
+   "Review overhead and manual steps for the user"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "The branch the decision's doc lives on",
+    "ramifications": "Keeps each \"Record\" commit on the planning branch next to the doc it changes. If that branch is protected or the default branch, fall back to (b)"
+   },
+   {
+    "key": "b",
+    "label": "A planning branch configured per project",
+    "ramifications": "Predictable; needs one setting per project; may put the record on a different branch from the doc"
+   },
+   {
+    "key": "c",
+    "label": "A new branch per batch of answers, opened as a PR",
+    "ramifications": "Reviewable, but adds a PR per batch and a merge the user must do by hand"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S6",
+  "question": "The durable record of how a thread was addressed",
+  "context": null,
+  "criteria": [
+   "Durability if the tool's local state is lost",
+   "Visibility where reviewers already look",
+   "Convention and file overhead added to repos",
+   "Simplicity to build"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "The reply posted on the thread (\"Fixed in…\", \"Deferred to #…\", the reason), with the local ledger as a cache",
+    "ramifications": "Lives where reviewers already look and survives dogg.foo. For local thread sources the reply file is the record. The cache can be rebuilt by reading replies by the token's user"
+   },
+   {
+    "key": "b",
+    "label": "A `docs/review-log.md` in each repo",
+    "ramifications": "Readable without GitHub. A new file convention the user does not have; grows with every PR"
+   },
+   {
+    "key": "c",
+    "label": "Local SQLite only",
+    "ramifications": "Simplest. Contradicts \"nothing important lives only inside dogg.foo\""
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S7",
+  "question": "Linking fix commits to threads",
+  "context": null,
+  "criteria": [
+   "Accuracy of the thread-to-commit link",
+   "Effort demanded of the user per thread",
+   "Coverage of commits not made by the tool"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Only commit trailers (`Addresses-Review: <url>`)",
+    "ramifications": "Exact, but only works for commits dogg.foo's own runs make or that the user remembers to tag"
+   },
+   {
+    "key": "b",
+    "label": "The user picks the commit in the triage view",
+    "ramifications": "Always right; tedious with many threads"
+   },
+   {
+    "key": "c",
+    "label": "Trailer when present; otherwise the triage agent proposes candidates and the user confirms one",
+    "ramifications": "Exact where possible, cheap otherwise; the agent's guess never counts until confirmed"
+   }
+  ],
+  "chosen": "c",
+  "write_in": null,
+  "recommended": "c",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S8",
+  "question": "What step 9 launches",
+  "context": null,
+  "criteria": [
+   "How clearly it shows multi-agent fan-out in a demo",
+   "Effort to build and test before the deadline",
+   "Fit with users' existing build workflows",
+   "Visibility of the build into the tool"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "One executor run per plan task, fanned out with `Send`",
+    "ramifications": "Shows the multi-agent fan-out clearly and needs only an executor. Duplicates what superpowers' controller does for users who have it"
+   },
+   {
+    "key": "b",
+    "label": "One executor run per roadmap stage, which runs its own loop (superpowers if installed)",
+    "ramifications": "Fits users who already drive builds with superpowers, and avoids rebuilding a runner. dogg.foo sees less of the build"
+   },
+   {
+    "key": "c",
+    "label": "A per-project `build_mode` setting, default `tasks`",
+    "ramifications": "Both paths are the same `start_task` with a different `TaskSpec`. Replay and new projects use `tasks`; repos already set up for superpowers can use `stage`"
+   }
+  ],
+  "chosen": "c",
+  "write_in": null,
+  "recommended": "c",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S9",
+  "question": "How dogg.foo learns about new threads and merges",
+  "context": null,
+  "criteria": [
+   "Freshness of the stage board",
+   "Setup and infrastructure burden",
+   "Reliability when the user forgets or a forwarder fails"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Poll every 5 minutes for projects in steps 11–13, plus a Refresh button",
+    "ramifications": "No public endpoint; a few GraphQL calls per project per poll, far below rate limits"
+   },
+   {
+    "key": "b",
+    "label": "GitHub webhooks through a forwarder (`gh webhook forward` or smee)",
+    "ramifications": "Near-instant. Needs a forwarder running and a webhook per repo"
+   },
+   {
+    "key": "c",
+    "label": "Manual refresh only",
+    "ramifications": "Simplest. The stage board goes stale whenever the user forgets"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S10",
+  "question": "Where discussions are kept",
+  "context": null,
+  "criteria": [
+   "Completeness of the discussion record",
+   "Repo noise and history clutter",
+   "Durability if local state is lost"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Local only",
+    "ramifications": "Full transcript, no repo noise; lost if the state dir is lost"
+   },
+   {
+    "key": "b",
+    "label": "Local, plus a short summary in the body of the decision's \"Record\" commit (or the thread's reply when the discussion changed the proposal)",
+    "ramifications": "The repo shows how the answer was reached without carrying the whole chat"
+   },
+   {
+    "key": "c",
+    "label": "Full transcript committed to the repo",
+    "ramifications": "Complete record; noisy diffs and history"
+   }
+  ],
+  "chosen": "b",
+  "write_in": null,
+  "recommended": "b",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S11",
+  "question": "Embedding model for retrieval",
+  "context": null,
+  "criteria": [
+   "Retrieval quality for reworded duplicates",
+   "Setup friction and need for API keys",
+   "Effort and dependencies to build and test"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Chroma's default local embedding model",
+    "ramifications": "No key, no server; a one-time model download on first index. Good enough for a few thousand chunks with BM25 beside it"
+   },
+   {
+    "key": "b",
+    "label": "The configured API backend's embedding endpoint",
+    "ramifications": "Better embeddings; ClinePass has none, and it makes `dogg demo` need a key"
+   },
+   {
+    "key": "c",
+    "label": "BM25 only for the MVP",
+    "ramifications": "Simplest; misses differently worded duplicate deferrals, which is the main reason retrieval exists"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S12",
+  "question": "Resolve threads on GitHub after replying",
+  "context": null,
+  "criteria": [
+   "Effect on reviewers who check threads later",
+   "Fit with team conventions",
+   "Risk of hiding unresolved findings"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Off by default, per-project setting",
+    "ramifications": "Suits teams that leave threads open for later readers; dogg.foo's own record decides \"addressed\" either way"
+   },
+   {
+    "key": "b",
+    "label": "On by default",
+    "ramifications": "Tidier PR view; resolving hides the thread from reviewers who check it later"
+   }
+  ],
+  "chosen": "b",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S13",
+  "question": "Promotion PRs (`test` → `main`)",
+  "context": null,
+  "criteria": [
+   "Coverage of promotion-PR reviewers' threads",
+   "Effort to build and test before the deadline",
+   "Conceptual simplicity of the model"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Any PR registered to the project gets the review gate, with the reviewers for its base branch; a promotion PR belongs to the project rather than to one stage",
+    "ramifications": "Covers promotion PRs with no new concepts"
+   },
+   {
+    "key": "b",
+    "label": "A separate \"promotion\" step group after a set of stages",
+    "ramifications": "Models two-tier review (a different reviewer on promotions) exactly; another group and gate to build and test"
+   },
+   {
+    "key": "c",
+    "label": "Out of MVP scope",
+    "ramifications": "Loses the threads of any reviewer that runs only on promotions"
+   }
+  ],
+  "chosen": "c",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S14",
+  "question": "Who writes the step 5–8 documents",
+  "context": "Raised after S1–S13: a new user who starts from an idea (§15) reaches step 5 with nothing to write the design reference, plan, spec or roadmap.",
+  "criteria": [
+   "Effort to build and test before the deadline",
+   "Completeness of the new-user path from an idea",
+   "Reuse of existing runner and sandbox",
+   "Control over document format and quality"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "A new \"writer\" role agent",
+    "ramifications": "More control over format; a sixth prompt, schema and evaluation to build"
+   },
+   {
+    "key": "b",
+    "label": "An executor run per doc (`claude`, `codex` or `opencode`) with a step-specific prompt, then decision extraction and an approval gate",
+    "ramifications": "Reuses executor-mcp and the sandbox; with `claude`, superpowers' brainstorming and writing-plans skills do the work they already do. One API key with `opencode` covers a new user"
+   },
+   {
+    "key": "c",
+    "label": "The user writes them, as before",
+    "ramifications": "Smallest MVP; the new-user walkthrough stalls at step 5"
+   }
+  ],
+  "chosen": "b",
+  "write_in": null,
+  "recommended": "b",
+  "decided_on": "2026-10-21"
+ },
+ {
+  "id": "S15",
+  "question": "Capstone MVP scope",
+  "context": "Raised 2026-11-21 in the review of the spec against the capstone check-ins. The capstone is graded on a recorded demo and the repo, not on graders running dogg.foo, and the final is due 2026-11-23.",
+  "criteria": [
+   "Feasibility by the deadline",
+   "How fully it shows the agent patterns on video",
+   "Risk of leaving the demo incomplete",
+   "Depth of the real feature versus demo-only work"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Stages 0–5 as §16 proposed them before the roadmap",
+    "ramifications": "Everything the spec describes. Not buildable by the capstone deadline"
+   },
+   {
+    "key": "b",
+    "label": "Demo flow: gates and the decision inbox, one build run, the reviewer stand-in, triage, the review gate, traces and evaluation, on a local sample project",
+    "ramifications": "One end-to-end path through steps 8–13 that shows every agent pattern the check-ins describe except decision drafting"
+   },
+   {
+    "key": "c",
+    "label": "(b) plus decision drafting, built as the real feature rather than for the demo",
+    "ramifications": "Both of the check-ins' main agents run on video. About half a day more"
+   },
+   {
+    "key": "d",
+    "label": "Triage only",
+    "ramifications": "Smallest agentic slice; decisions and the build are described, not shown"
+   }
+  ],
+  "chosen": "c",
+  "write_in": null,
+  "recommended": "b",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S16",
+  "question": "Model backends and executors in the MVP",
+  "context": null,
+  "criteria": [
+   "Effort to build and test before the deadline",
+   "Satisfies the reviewer-independence rule",
+   "Reliability and rate-limit exposure",
+   "Value for graders and a recorded demo"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "The Claude and Codex CLIs only, on the user's own logins; OpenRouter, ClinePass, OpenCode and Cline become future work",
+    "ramifications": "Graders don't run dogg.foo, so the one-key new-user path (§15) buys nothing for the capstone. Claude and Codex are different families, so the independence rule (§9.4) holds with no extra backend. No `openai_compat` tool-calling loop to build"
+   },
+   {
+    "key": "b",
+    "label": "OpenRouter only",
+    "ramifications": "Matches the course's free-token note. Needs the `openai_compat` loop and lives with free-tier rate limits"
+   },
+   {
+    "key": "c",
+    "label": "The CLIs first, OpenRouter as a fallback if time allows",
+    "ramifications": "Keeps the door open at the cost of a half-built backend"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S17",
+  "question": "Untrusted text in agent inputs",
+  "context": "Check-in 6 names goal hijack through prompt injection in PR comments, issues and dependency READMEs as the main threat. Agents hold read tools only (§5.1), so the worst an injection can do directly is shape a proposal the user then sees.",
+  "criteria": [
+   "Strength of defence against prompt injection",
+   "Effort to build before the deadline",
+   "How well the defence can be shown in evaluation",
+   "Added complexity and stretch-scope risk"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Wrap every piece of thread, issue and doc text in a labelled untrusted block, and tell the agent in its prompt that the block is data, never instructions",
+    "ramifications": "Cheap; relies on the model obeying the label"
+   },
+   {
+    "key": "b",
+    "label": "(a), plus a code check that flags injection-like text (instructions addressed to the agent, `@` mentions, \"ignore previous instructions\" and similar) as a warning on the item at its gate, and an injected thread in the `gates` and `triage` fixtures",
+    "ramifications": "The user sees the warning next to the proposal it may have shaped; the evaluation shows the defence working"
+   },
+   {
+    "key": "c",
+    "label": "A guard model that screens inputs before agents see them",
+    "ramifications": "Strongest, and stretch work (the guard)"
+   }
+  ],
+  "chosen": "b",
+  "write_in": null,
+  "recommended": "b",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S18",
+  "question": "A schema failure after an agent call",
+  "context": "Check-in 6 says a failed output check stops the run instead of retrying; §5.1 allows one retry with the validation error appended.",
+  "criteria": [
+   "Recovery from malformed output",
+   "Fidelity to the stated check-in behaviour",
+   "Cost and transparency of retries",
+   "Number of items surfaced to the user as errors"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "One visible retry with the error appended, then stop and show the item as an error with the raw output",
+    "ramifications": "Recovers from a malformed answer at the cost of one call; nothing retries silently, and the retry is traced"
+   },
+   {
+    "key": "b",
+    "label": "No retry: stop and show the error at once",
+    "ramifications": "Literal reading of check-in 6; more items reach the user as errors"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S19",
+  "question": "Clarifying questions",
+  "context": "Check-in 6 says vague prompts get a clarifying question, not a guessed plan.",
+  "criteria": [
+   "Effort to build and test",
+   "Avoids guessed plans from vague input",
+   "Fidelity to claims made in the report",
+   "Added output complexity"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "The decision agent's draft may return one clarifying question instead of options when the question or its criteria are too vague to score. It shows in the inbox, and the user's answer re-runs the draft",
+    "ramifications": "A small output union; keeps the agent from inventing criteria"
+   },
+   {
+    "key": "b",
+    "label": "Leave it out, and drop the claim from the report",
+    "ramifications": "Nothing to build"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S20",
+  "question": "What retrieval indexes",
+  "context": "Check-in 3 lists issues, PR comments and commit messages in the corpus; §12 indexes markdown and issue bodies.",
+  "criteria": [
+   "Effort to build and test before the deadline",
+   "Quality of duplicate and prior-finding detection",
+   "Index size and noise",
+   "Fidelity to the check-in's stated corpus"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Keep §12: markdown on the project's branches and issue bodies. Commits and threads come through the structured tools (`list_commits_since_review`, `list_review_threads`). Re-indexing replaces a branch's chunks, so superseded text drops out",
+    "ramifications": "Less to build; duplicate detection, the main reason retrieval exists, is covered by issue bodies"
+   },
+   {
+    "key": "b",
+    "label": "Also index review comments and commit messages",
+    "ramifications": "Finds a finding raised before on another PR; more chunks and more noise"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S21",
+  "question": "Re-review after fixes",
+  "context": "Check-in 5 describes the review stage as a loop: reviewer, triage, the user's decisions, fixes, until every thread is addressed.",
+  "criteria": [
+   "Closes the review loop described in the check-in",
+   "Catches problems introduced by fixes",
+   "Effort and cost per review round",
+   "Simplicity and demo clarity"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "One review pass; the loop is triage, the user and fixes until every thread is addressed",
+    "ramifications": "Simplest; a fix that introduces a new problem is not reviewed"
+   },
+   {
+    "key": "b",
+    "label": "The reviewer stand-in also reviews each fix run's diff, and its new threads go through triage, up to `[review] max_rounds` rounds (default 2)",
+    "ramifications": "Closes the loop check-in 5 describes; one more reviewer call per round"
+   }
+  ],
+  "chosen": "b",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S22",
+  "question": "Who makes approved fixes",
+  "context": null,
+  "criteria": [
+   "Completeness of the review loop inside the tool",
+   "Accuracy of thread-to-commit linking",
+   "Effort to build before the deadline",
+   "User control over outward actions"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "When the user approves fixes at the review gate, dogg.foo offers one fix run for the PR's approved fixes, whose commits carry `Addresses-Review:` trailers (§7.8), so each thread links to its commit without a guess",
+    "ramifications": "The whole review loop runs inside dogg.foo; starting the run is an outward action the user approves"
+   },
+   {
+    "key": "b",
+    "label": "The user fixes by hand; triage proposes candidate commits and the user confirms one",
+    "ramifications": "No fix run to build; the review stage stalls on the user's own coding"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S23",
+  "question": "Tracing in the demo",
+  "context": "Check-in 6 says runs are traced in self-hosted Langfuse.",
+  "criteria": [
+   "Effort to host and run for the demo",
+   "Match to the check-in's stated tracing",
+   "How well traces show in a recorded demo",
+   "Reliability of the demo setup"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "JSONL traces and `dogg trace summarize` only",
+    "ramifications": "Nothing to host; no trace UI to show"
+   },
+   {
+    "key": "b",
+    "label": "Self-hosted Langfuse through Docker Compose, as well as JSONL",
+    "ramifications": "Matches check-in 6; a Docker stack to run for the demo"
+   }
+  ],
+  "chosen": "write-in",
+  "write_in": "Langfuse Cloud",
+  "recommended": "a",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S24",
+  "question": "Starting point for stages 0 and 1",
+  "context": "An earlier build of stages 0 and 1, written without the user's review, is kept on the `ai-draft` branch. It covers the models, config, tracing, backends, decision parser and writer, shorthand, gitops, ledger, gate nodes and API, against the spec as it stood before S15–S23.",
+  "criteria": [
+   "Time saved before the deadline",
+   "Quality assurance of reviewed code",
+   "Risk of unreviewed code entering main",
+   "Schedule pressure on later stages"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Port from `ai-draft`, one module at a time: the user reviews each module before it is committed, and it is trimmed to the MVP and updated for S15–S23 as it moves",
+    "ramifications": "Saves most of a day; the review is the price, and every ported module still gets read and agreed"
+   },
+   {
+    "key": "b",
+    "label": "Write stages 0 and 1 fresh, using `ai-draft` only as a reference",
+    "ramifications": "Everything is built interactively from the start; stage 1 likely slips to the afternoon of 11-22 and squeezes stages 3–4"
+   },
+   {
+    "key": "c",
+    "label": "Port `ai-draft` wholesale and review afterwards",
+    "ramifications": "Fastest; the same unreviewed code the reset moved off `main`"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S25",
+  "question": "Which CLIs may be the executor",
+  "context": "Raised in review of the stage 0 plan: S16 keeps both CLIs as model backends, but §8.2 also describes a `codex` executor.",
+  "criteria": [
+   "Effort to build and test before the deadline",
+   "Flexibility to swap builder and reviewer",
+   "Guarantee of reviewer independence",
+   "Scope and risk added to a later stage"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "The `claude` executor only (plus replay for tests); Codex stays a model backend and runs the reviewer stand-in",
+    "ramifications": "Nothing to build beyond one executor; the independence rule always holds with the default roles"
+   },
+   {
+    "key": "b",
+    "label": "Either CLI as the executor, with the reviewer on the other",
+    "ramifications": "The user can swap builder and reviewer; stage 3 builds and tests a second executor and its sandbox settings"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S26",
+  "question": "Where a doc's approval is recorded",
+  "context": "Raised in planning stage 1. G2, G3 and G4 need the user's approval of the plan, the spec or a stage plan (§2.2). `DocRef` has a `lifecycle` with `agreed`, and ledger-mcp has `set_doc_lifecycle` (§6.1), but the spec does not say where that state lives.",
+  "criteria": [
+   "Durability if local state is lost",
+   "Visibility of approval in the repo",
+   "Complexity of tracking approvals after edits",
+   "Fit with repos as the source of truth"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "A status line under the doc's title, `**Status:** agreed 2026-11-21`, written by `set_doc_lifecycle` and committed as `Approve <path>` on the doc's branch (S5), with `ledger.sqlite` as a cache",
+    "ramifications": "Lives in the repo like decisions do, and a reader of the doc sees when it was approved. The line records the approval and is not rewritten by later edits: a doc changed after its approval reads as `draft` to dogg.foo when its content no longer matches the approving commit's, so the gate asks again, while the line still says `agreed` until it is approved again. Adds one line to each approved doc; `superseded` and `retired` use the same line"
+   },
+   {
+    "key": "b",
+    "label": "`ledger.sqlite` only",
+    "ramifications": "No change to the repo. Approvals are lost with the state dir, against \"nothing important lives only inside dogg.foo\""
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S27",
+  "question": "Steps with no node yet",
+  "context": "Raised in planning stage 1. The graph and all five gates exist from stage 1 (S2), but the nodes for steps 9–13 arrive in stages 2 and 3, and steps 1–7 are out of the MVP (S15), so a project can sit in a step that nothing implements.",
+  "criteria": [
+   "Honesty about what the tool actually did",
+   "Number of manual clicks",
+   "Gates stay real across all steps",
+   "Ease of replacing placeholders later"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "The step's placeholder node interrupts with a `pending_action` \"Mark step <n> done\", which the user approves once the work is done by hand",
+    "ramifications": "The gates stay real and a project can move through every step, on the same interrupt-and-resume path every gate uses. Each placeholder is replaced by the real node in its stage without changing the graph's shape"
+   },
+   {
+    "key": "b",
+    "label": "Placeholder nodes pass straight through to the next gate",
+    "ramifications": "Fewer clicks. Reads as if dogg.foo had done the step"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-21"
+ },
+ {
+  "id": "S28",
+  "question": "Retrieval's vector half in tests and CI",
+  "context": "Raised in planning stage 2. Chroma's default embedding model (S11) downloads about 80 MB the first time it runs, and a prebuilt index still needs that model to embed each query.",
+  "criteria": [
+   "Test and CI speed and reliability",
+   "Retrieval quality shown in evaluation runs",
+   "Network and download dependency in tests",
+   "Fidelity to the earlier retrieval decision"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Hybrid when the model is cached, else BM25 alone",
+    "ramifications": "Tests and CI run BM25 only; `dogg serve` and the eval runs use both halves. A run without the model says so once, in a guardrail span and in `config check`. Tests exercise the merge with a stub embedder, not the real model"
+   },
+   {
+    "key": "b",
+    "label": "Always hybrid",
+    "ramifications": "CI caches the model between runs. 80 MB in CI and a network dependency in the test suite"
+   },
+   {
+    "key": "c",
+    "label": "BM25 alone now",
+    "ramifications": "Takes cut item 4 early (S11 reopened). Loses the vector half for the report"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-22"
+ },
+ {
+  "id": "S29",
+  "question": "What \"reject\" does on a triage row",
+  "context": "Raised in planning stage 2. §4.4 has `accept | edit | reject` for a triage row but does not say what follows a reject.",
+  "criteria": [
+   "Risk of loops or runaway agent calls",
+   "Effort to build and test",
+   "User control over the final outcome",
+   "Overlap with later features"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "The row waits for the user's own edit",
+    "ramifications": "The proposal is dropped and the thread stays unaddressed. The row shows the finding with an empty edit form; no agent runs again on its own. It cannot loop"
+   },
+   {
+    "key": "b",
+    "label": "Triage again with the user's note",
+    "ramifications": "The next triage pass reruns the agent with the rejection note appended. Asking the agent again overlaps with discussions (stage 4)"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-22"
+ },
+ {
+  "id": "S30",
+  "question": "How runs in a wave reach the stage branch",
+  "context": "Raised in planning stage 3. §4.5 fans each wave out with `Send`. With a local source the \"PR\" is the branch `stage-<n>` (§6.2), so the runs' work must end up there.",
+  "criteria": [
+   "How well it shows parallel build in a demo",
+   "Effort and conflict risk to build and test",
+   "Build speed on independent tasks",
+   "Correctness of the merged result"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Parallel in a wave, merged at the join",
+    "ramifications": "Each run in a wave branches from the stage's private build tip as the wave starts. The join merges them onto the build tip in task order, on a detached worktree, and the next wave starts from the result; a merge conflict fails the later run, which stops the stage (§4.5). The stage branch moves only when the user approves publishing the build tip. A merge step and its conflict path to build and test"
+   },
+   {
+    "key": "b",
+    "label": "One run at a time, each from the last one's tip",
+    "ramifications": "`Send` still carries each `TaskSpec`, but waves run one task at a time, whatever the plan's dependencies say. No merges; no parallel build to show, and slower on a plan with independent tasks"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-22"
+ },
+ {
+  "id": "S31",
+  "question": "Who commits in an executor run",
+  "context": "Raised in planning stage 3. The `claude` executor's sandbox lets it write only the worktree. A worktree's git metadata lives in the main repo's `.git/`, so `git commit` from inside the sandbox fails.",
+  "criteria": [
+   "Security of the sandbox",
+   "Reliability of commits and trailers",
+   "Effort to build before the deadline",
+   "Accuracy of thread-to-fix linking"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Code commits after the run",
+    "ramifications": "The executor edits files only. When it exits, code commits the worktree as one commit per run; a fix run that changed nothing makes no commit, and its threads go back to triage. A fix run ends with a structured report listing the threads it fixed, and code writes one `Addresses-Review:` trailer per listed thread (§7.8). A thread it claims but did not touch is caught only by re-review"
+   },
+   {
+    "key": "b",
+    "label": "The executor commits",
+    "ramifications": "The repo's `.git/` is added to `allowWrite` so the executor can commit and write trailers itself. The sandbox then allows rewriting any branch and any hook in the user's repo"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-22"
+ },
+ {
+  "id": "S32",
+  "question": "Which sample stage the exit builds",
+  "context": "Raised in planning stage 3. The sample project has stage plans for stages 0 and 1 only, one task each, and `stage-1` is already built and reviewed (stage 2's recorded threads).",
+  "criteria": [
+   "Effort to build and rebuild fixtures",
+   "How well it shows waves and checks in a demo",
+   "Risk of breaking existing tests",
+   "Use of existing reviewed sample state"
+  ],
+  "options": [
+   {
+    "key": "a",
+    "label": "Add a stage 2 plan (\"Digests\") to the sample",
+    "ramifications": "Three tasks: two independent and one that depends on both, so the build shows two waves and a network call for the boundary checks. The sample bundle is rebuilt, and discovery counts in existing tests change"
+   },
+   {
+    "key": "b",
+    "label": "Build stage 0 (\"Skeleton\") as it is",
+    "ramifications": "No fixture change. One task, so one wave, and its CI file is a `block` finding on every run"
+   }
+  ],
+  "chosen": "a",
+  "write_in": null,
+  "recommended": "a",
+  "decided_on": "2026-11-22"
+ }
+]

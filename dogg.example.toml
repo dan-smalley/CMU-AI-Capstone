@@ -1,0 +1,76 @@
+# dogg.foo configuration (spec §11). Secrets are never stored here; this file names
+# environment variables instead. Role models and efforts come from eval/bench.md (2026-11-27).
+
+[state]
+dir = ""                         # empty = platform data dir (S4); $DOGG_HOME overrides
+
+[tracing]
+langfuse = "auto"                # "auto" uses Langfuse Cloud when its keys are set (S23), else JSONL only
+jsonl = true
+
+[replay]                         # pacing replayed work so it can be watched (S39); pace = 0 is off
+pace = 0.0
+agent_call = 2.0                 # seconds a replayed agent call waits, times pace
+tool_call = 0.4                  # seconds per replayed tool call, times pace
+max_wait = 8.0                   # cap on any one wait
+
+[ui]
+activity_linger = 20.0           # seconds the activity pane keeps finished work lit
+
+[backends.claude]
+kind = "claude_cli"
+# effort = "medium"              # low | medium | high | xhigh | max; unset = the CLI's default (S42)
+[backends.codex]
+kind = "codex_cli"
+model = "gpt-6.1-sol"              # pinned so eval costs can be priced; Codex's JSON names no model
+# effort = "medium"
+[backends.sonnet-low]            # triage: ties the top score, same answers at every effort
+kind = "claude_cli"
+model = "claude-sonnet-5-5"
+effort = "low"
+[backends.sonnet]
+kind = "claude_cli"
+model = "claude-sonnet-5-5"
+effort = "medium"
+[backends.terra-low]
+kind = "codex_cli"
+model = "gpt-6.1-terra"
+effort = "low"
+[backends.terra]                 # decision: joint top score at about a quarter of Sol's cost
+kind = "codex_cli"
+model = "gpt-6.1-terra"
+effort = "medium"
+[backends.replay]
+kind = "replay"
+fixtures = "fixtures/replay"     # relative to this file
+
+[roles]                          # first backend is used, the rest are fallbacks
+triage   = ["sonnet-low", "terra-low"]
+decision = ["terra", "sonnet"]
+reviewer = ["codex"]             # must differ in family from the executor
+
+[triage]
+max_steps = 12                   # tool calls per agent call (§5.1)
+
+[review]
+max_rounds = 2                   # reviewer passes on fix runs (S21)
+
+[executors]
+default = "claude"
+
+[sandbox]
+network_allowlist = ["registry.npmjs.org", "pypi.org", "files.pythonhosted.org", "packagist.org"]
+
+[[project]]
+id = "sample"
+path = "fixtures/repos/sample"   # relative to this file
+threads = "recorded"             # standin | recorded; github is Future
+build_mode = "tasks"             # tasks | stage (S8)
+resolve_after_reply = true       # S12
+branches = []                    # more branches to read docs from (§7.1)
+
+[project.reviewers]              # base branch -> the logins whose threads count (§7.7)
+main = ["coderabbitai[bot]", "copilot-pull-request-reviewer[bot]"]
+
+[eval]
+private_fixtures = ""            # empty = <state>/private-fixtures (§14.1)

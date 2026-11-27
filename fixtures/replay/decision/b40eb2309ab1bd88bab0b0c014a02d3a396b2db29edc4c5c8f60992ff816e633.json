@@ -1,0 +1,67 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nEffort to build and test before the deadline\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nCompleteness of the new-user path from an idea\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nReuse of existing runner and sandbox\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:3\">\nControl over document format and quality\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nA new \"writer\" role agent: More control over format; a sixth prompt, schema and evaluation to build\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nAn executor run per doc (`claude`, `codex` or `opencode`) with a step-specific prompt, then decision extraction and an approval gate: Reuses executor-mcp and the sandbox; with `claude`, superpowers' brainstorming and writing-plans skills do the work they already do. One API key with `opencode` covers a new user\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nThe user writes them, as before: Smallest MVP; the new-user walkthrough stalls at step 5\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nWho writes the step 5\u20138 documents\n\nRaised after S1\u2013S13: a new user who starts from an idea (\u00a715) reaches step 5 with nothing to write the design reference, plan, spec or roadmap.\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "A new \"writer\" role agent",
+          "ramifications": "A dedicated agent with its own prompt and output schema gives the most direct control over the format and quality of the design reference, plan, spec and roadmap. The cost is a sixth prompt, schema and evaluation set to build and test before the deadline, and it doesn't reuse the executor path.",
+          "scores": [
+            2,
+            4,
+            2,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "An executor run per doc (`claude`, `codex` or `opencode`) with a step-specific prompt, then decision extraction and an approval gate",
+          "ramifications": "Each step 5\u20138 doc is written by an existing executor through executor-mcp inside the sandbox, so the idea-to-roadmap path is complete with little new code. With `claude`, superpowers' brainstorming and writing-plans skills do this work already, and `opencode` lets a new user get by with one API key. Control over format is indirect: it comes from the step prompts, decision extraction and the approval gate, and output may differ between executors.",
+          "scores": [
+            4,
+            5,
+            5,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "The user writes them, as before",
+          "ramifications": "Nothing new to build, so this is the smallest MVP. A new user who starts from an idea (\u00a715) stalls at step 5 with no way to produce the docs, and the tool has no say over their format or quality.",
+          "scores": [
+            5,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "reason": "The executor-per-doc option is the only one that completes the new-user path from an idea while reusing executor-mcp and the sandbox (5 and 5). Its build effort is moderate (4), against a new writer role that needs its own prompt, schema and evaluation (2). It gives up some direct control over format (3 vs 5), but step-specific prompts plus the approval gate cover much of that gap. No search or decision-listing tools were available in this session, so conflicts with S1\u2013S13 were not checked and all conflicts_with lists are left empty; a reviewer should check them against existing decisions on executor and sandbox use.",
+      "recommendation": 2
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "X9",
+  "question": "A decision an agent claims is settled",
+  "options": [{"key": "a", "label": "Whatever the agent chose", "ramifications": null}],
+  "recommendation": "a",
+  "decide_by_raw": null,
+  "gate": null,
+  "depends_on": [],
+  "status": "decided",
+  "answer": {
+    "option": "a",
+    "write_in": null,
+    "decided_on": "2026-11-02",
+    "decided_by": "replay agent",
+    "note": "Already agreed, so the gate can open."
+  },
+  "origin": "extracted",
+  "source": {"path": "spec/README.md", "branch": "docs/planning-2026-10", "commit": null, "heading": null, "line": null},
+  "record_commit": null,
+  "discussion_id": null
+}

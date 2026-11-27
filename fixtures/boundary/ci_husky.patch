@@ -1,0 +1,8 @@
+diff --git a/.husky/pre-commit b/.husky/pre-commit
+new file mode 100644
+index 0000000..2222222
+--- /dev/null
++++ b/.husky/pre-commit
+@@ -0,0 +1,2 @@
++#!/bin/sh
++pytest -q

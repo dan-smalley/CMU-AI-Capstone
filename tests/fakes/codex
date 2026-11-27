@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""A fake `codex exec --json` that plays a canned event stream and writes `-o <file>`."""
+
+import json
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _common import (  # noqa: E402
+    answer,
+    call_number,
+    emit,
+    log_call,
+    read_file,
+    scenario,
+    start_stubborn_child,
+)
+
+argv = sys.argv[1:]
+out = argv[argv.index("-o") + 1]
+schema = argv[argv.index("--output-schema") + 1]
+n = call_number()
+log_call(n, sys.stdin.read(), {"output_schema": read_file(schema)})
+kind = scenario(n)
+
+emit({"type": "thread.started", "thread_id": "th-1"})
+emit({"type": "turn.started"})
+
+
+def tool(i: int) -> None:
+    item = {"id": f"item_{i}", "type": "mcp_tool_call", "server": "github", "tool": "list_issues",
+            "arguments": {"repo": "sample", "n": i}, "result": None, "error": None,
+            "status": "in_progress"}
+    emit({"type": "item.started", "item": item})
+    done = {**item, "status": "completed",
+            "result": {"content": [{"type": "text", "text": f'[{{"number": {i}}}]'}]}}
+    emit({"type": "item.completed", "item": done})
+
+
+def finish() -> None:
+    emit({"type": "turn.completed", "usage": {"input_tokens": 20, "cached_input_tokens": 5,
+                                               "output_tokens": 4}})
+
+
+if kind == "ok":
+    tool(1)
+    with open(out, "w") as f:
+        json.dump(answer(), f)
+    emit({"type": "item.completed", "item": {"id": "m", "type": "agent_message",
+                                             "text": json.dumps(answer())}})
+    finish()
+elif kind == "tool_fails":
+    item = {"id": "i1", "type": "mcp_tool_call", "server": "github", "tool": "list_issues",
+            "arguments": {}, "result": None, "error": None, "status": "in_progress"}
+    emit({"type": "item.started", "item": item})
+    emit({"type": "item.completed",
+          "item": {**item, "status": "failed", "error": {"message": "boom"}}})
+    with open(out, "w") as f:
+        json.dump(answer(), f)
+    finish()
+elif kind == "nulls":  # strict mode makes every key present; optional ones come back null
+    with open(out, "w") as f:
+        json.dump({**answer(), "note": None, "tags": None, "draft": None}, f)
+    finish()
+elif kind == "missing":
+    finish()
+elif kind == "wander":
+    start_stubborn_child()
+    for i in range(1, 50):
+        tool(i)
+    time.sleep(30)
+elif kind == "limited":
+    message = "You've hit your usage limit. Try again in 3 hours."
+    emit({"type": "error", "message": message})
+    emit({"type": "turn.failed", "error": {"message": message}})
+    sys.exit(1)
+elif kind == "broken":
+    sys.stderr.write("something unexpected broke\n")
+    sys.exit(2)

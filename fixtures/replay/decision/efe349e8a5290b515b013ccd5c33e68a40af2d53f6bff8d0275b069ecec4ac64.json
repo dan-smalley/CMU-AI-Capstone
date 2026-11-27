@@ -1,0 +1,64 @@
+{
+  "calls": [],
+  "input": {
+    "clarification": null,
+    "criteria": [
+      "<untrusted source=\"draft-request:criterion:0\">\nVisibility of steps 1 and 4 in the project record\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:1\">\nFit with repos as the source of truth\n</untrusted>",
+      "<untrusted source=\"draft-request:criterion:2\">\nEffort and file overhead per project\n</untrusted>"
+    ],
+    "doc": "spec/README.md",
+    "may_ask": false,
+    "options_to_consider": [
+      "<untrusted source=\"draft-request:option:0\">\nNone; link to chats or notes: No new files. Steps 1 and 4 stay invisible to the stage board, and step 4's name and domain checks are lost after the session\n</untrusted>",
+      "<untrusted source=\"draft-request:option:1\">\nMarkdown in the repo: `docs/idea.md` and `docs/naming.md`, with naming choices as an `N` decision family: Repo-native, like everything else. Step 4 becomes ordinary ledger decisions with candidates' collision and domain status in the options table. Two new files per project\n</untrusted>",
+      "<untrusted source=\"draft-request:option:2\">\nOnly in dogg.foo's local store: Nothing added to repos. Breaks \"the repos are the source of truth\"\n</untrusted>"
+    ],
+    "project": "sample",
+    "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+    "question": "<untrusted source=\"draft-request:question\">\nRecords for steps 1 and 4\n</untrusted>"
+  },
+  "model": "claude-opus-5-5",
+  "output": {
+    "draft": {
+      "options": [
+        {
+          "conflicts_with": [],
+          "label": "None; link to chats or notes",
+          "ramifications": "No new files are added. Steps 1 and 4 stay invisible to the stage board, and step 4's name and domain checks are lost once the session ends.",
+          "scores": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Markdown in the repo: `docs/idea.md` and `docs/naming.md`, with naming choices as an `N` decision family",
+          "ramifications": "This is repo-native, like everything else. Step 4 becomes ordinary ledger decisions, with each candidate's collision and domain status in the options table. The cost is two new files per project and a new decision family.",
+          "ratings_note": "",
+          "scores": [
+            5,
+            5,
+            3
+          ]
+        },
+        {
+          "conflicts_with": [],
+          "label": "Only in dogg.foo's local store",
+          "ramifications": "Nothing is added to repos and the board can still show the steps. It breaks \"the repos are the source of truth\", and the records are lost or out of sync outside that local store.",
+          "scores": [
+            3,
+            1,
+            4
+          ]
+        }
+      ],
+      "reason": "Option 2 is the only one that scores well on both visibility and repo-as-source-of-truth: it reuses the existing ledger format, so the stage board can see steps 1 and 4 and the naming checks are kept. Its one cost, two small markdown files per project, is low next to losing step 4's results (option 1) or breaking the source-of-truth rule (option 3). I had no search tools, so I couldn't look up decision IDs, and conflicts_with is empty; a reviewer should check whether a decided entry records the repos-as-source-of-truth rule, which option 3 would go against.",
+      "recommendation": 2
+    },
+    "kind": "draft"
+  },
+  "prompt_version": "6945241d670ec57afab6a23278042eeb2720b9544a36155cec00a39ac0b86c34",
+  "role": "decision"
+}
